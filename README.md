@@ -13,6 +13,13 @@
 #### 📚 Topics
 [Articulated 3D](#articulated-3d) • [Mesh](#mesh) • [Implicit Shape Representations](#implicit-shape-representations-sdf-and-occupancy-fields-etc) • [Point Cloud](#point-cloud) • [NeRF](#nerf) • [3D Gaussian Splatting](#3d-gaussian-splatting) • [CAD](#cad) • [Voxel](#voxel) • [Part-based 3D](#part-based-3d) • [3D Editing](#3d-editing) • [Automatic Rigging](#automatic-rigging) • [Others](#others-not-yet-classified) • [Industry Technical Reports](#industry-technical-reports)
 
+## 🛠️ Tools & CLIs
+
+| Tool | Description | Links |
+|:---|:---|:---|
+| [hi3d-cli](https://github.com/MIt9/hi3d-cli) | CLI for HI3D — AI-powered 3D model generation from text or image prompts (GLB/OBJ/STL/FBX/USDZ, relief, split, multicolor) via `https://api.hitem3d.ai` | [GitHub](https://github.com/MIt9/hi3d-cli) • [npm](https://www.npmjs.com/package/hi3d-cli) • [Skills](https://github.com/MIt9/hi3d-skills) |
+| [hi3d-skills](https://github.com/MIt9/hi3d-skills) | Agent skills for HI3D — `hi3d-generate` skill for Claude/Cursor via `hi3d-cli` | [GitHub](https://github.com/MIt9/hi3d-skills) |
+
 ## Articulated 3D
 
 | Preview | Title | Publication | Links |
