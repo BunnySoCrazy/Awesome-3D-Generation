@@ -129,7 +129,9 @@
             border-color: #3498db;
         }
 
-        .toggle-button::after {
+        .toggle-button::after,
+        .sidebar summary::after,
+        .title-toggle::after {
             content: '';
             display: inline-block;
             width: 6px;
@@ -140,13 +142,15 @@
             transform: rotate(45deg);
         }
 
-        .toggle-button[aria-expanded="true"]::after {
+        .toggle-button[aria-expanded="true"]::after,
+        .sidebar[open] summary::after,
+        .title-toggle[aria-expanded="true"]::after {
             transform: translateY(3px) rotate(225deg);
         }
 
+        .sidebar summary,
         #toggle-all {
-            width: 100%;
-            margin-top: 10px;
+            display: none;
         }
 
         .card {
@@ -160,10 +164,12 @@
             height: 100%;
         }
 
-        .card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
+        @media (hover: hover) and (pointer: fine) {
+            .card:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s ease;
+            }
         }
 
         .card img {
@@ -325,27 +331,65 @@
             }
 
             h1 {
-                font-size: 2em;
+                font-size: clamp(1.4rem, 7vw, 2rem);
+                margin: 10px 0;
             }
 
             .header {
-                margin-bottom: 24px;
+                margin-bottom: 16px;
+            }
+
+            .header p,
+            .section > p {
+                font-size: 14px;
+                line-height: 1.4;
+                text-wrap: balance;
+                margin: 10px 0 0;
+            }
+
+            .github-button {
+                margin: 12px 0 0;
             }
 
             .main-container {
                 flex-direction: column;
-                gap: 24px;
+                gap: 20px;
             }
 
             .sidebar {
                 position: static;
                 min-width: auto;
-                padding: 10px;
+                padding: 0 12px;
+                background: white;
+            }
+
+            .sidebar summary {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-height: 46px;
+                color: #0969b3;
+                font-size: 14px;
+                font-weight: bold;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .sidebar summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .sidebar summary::after {
+                margin-left: auto;
+                margin-right: 4px;
             }
 
             .nav-menu {
                 display: flex;
                 flex-wrap: wrap;
+                gap: 4px;
+                padding: 10px 0;
+                border-top: 1px solid #e1e5eb;
             }
 
             .nav-menu li {
@@ -354,7 +398,13 @@
 
             .nav-menu a {
                 font-size: 13px;
-                padding: 8px 6px;
+                padding: 11px 6px;
+            }
+
+            #toggle-all:not([hidden]) {
+                display: block;
+                width: 100%;
+                margin-bottom: 12px;
             }
 
             .section-title {
@@ -375,6 +425,39 @@
             .card-content {
                 padding: 10px;
                 font-size: 13px;
+            }
+
+            .card-title {
+                flex-grow: 0;
+                line-height: 1.3;
+            }
+
+            .title-toggle {
+                position: relative;
+                padding-right: 14px;
+                cursor: pointer;
+            }
+
+            .title-toggle[aria-expanded="false"] {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3;
+                overflow: hidden;
+            }
+
+            .title-toggle::after {
+                position: absolute;
+                right: 2px;
+                top: 4px;
+                color: #0969b3;
+            }
+
+            .card-info {
+                margin-bottom: 4px;
+            }
+
+            .card-links {
+                margin-top: 0;
             }
 
             .card-links a {
@@ -401,7 +484,8 @@
     </div>
 
     <div class="main-container">
-        <div class="sidebar">
+        <details class="sidebar" open>
+            <summary><i class="fas fa-list-ul" aria-hidden="true"></i>Browse topics</summary>
             <ul class="nav-menu">
                 <li><a href="#industry technical reports" class="nav-link">Industry Technical Reports</a></li>
                 <li><a href="#articulated 3d" class="nav-link">Articulated 3D</a></li>
@@ -417,8 +501,8 @@
                 <li><a href="#automatic rigging" class="nav-link">Automatic Rigging</a></li>
                 <li><a href="#others (not yet classified)" class="nav-link">Others</a></li>
             </ul>
-            <button id="toggle-all" class="toggle-button" type="button" hidden>Expand all</button>
-        </div>
+            <button id="toggle-all" class="toggle-button" type="button" hidden>Show all papers</button>
+        </details>
 <div class="content">
 
     <!-- Industry Technical Reports Section -->
@@ -4326,6 +4410,8 @@
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('.nav-link');
             const sections = document.querySelectorAll('.section');
+            const sidebar = document.querySelector('.sidebar');
+            const mobile = window.matchMedia('(max-width: 768px)');
             const toggleAll = document.getElementById('toggle-all');
             let previewSize = 0;
 
@@ -4334,6 +4420,61 @@
                 element.className = className;
                 return element;
             }
+
+            function toggleTitle(event) {
+                const title = event.target.closest('.title-toggle');
+                if (!title) return;
+                if (event.type === 'keydown') {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    event.preventDefault();
+                    if (event.repeat) return;
+                }
+                title.setAttribute('aria-expanded', title.getAttribute('aria-expanded') !== 'true');
+            }
+
+            function updateMobileTitles() {
+                if (!mobile.matches) return;
+                // Keep text nodes in place so browser search can reveal and scroll to a match.
+                const titles = Array.from(document.querySelectorAll('.card-title'))
+                    .filter(title => !title.closest('[hidden]'));
+                const needsToggle = titles.map(title =>
+                    title.scrollHeight > Math.round(parseFloat(getComputedStyle(title).lineHeight) * 3)
+                );
+                titles.forEach((title, i) => {
+                    if (needsToggle[i] && !title.classList.contains('title-toggle')) {
+                        title.classList.add('title-toggle');
+                        title.setAttribute('role', 'button');
+                        title.setAttribute('aria-expanded', 'false');
+                        title.tabIndex = 0;
+                    } else if (!needsToggle[i]) {
+                        resetTitle(title);
+                    }
+                });
+            }
+
+            function resetTitle(title) {
+                title.classList.remove('title-toggle');
+                title.removeAttribute('role');
+                title.removeAttribute('aria-expanded');
+                title.removeAttribute('tabindex');
+            }
+
+            function setupMobileLayout() {
+                sidebar.open = !mobile.matches;
+                if (!mobile.matches) {
+                    document.querySelectorAll('.title-toggle').forEach(resetTitle);
+                }
+            }
+
+            navLinks.forEach(link => link.addEventListener('click', () => {
+                if (mobile.matches) sidebar.open = false;
+            }));
+            sidebar.addEventListener('keydown', event => {
+                if (mobile.matches && event.key === 'Escape') {
+                    sidebar.open = false;
+                    sidebar.querySelector('summary').focus();
+                }
+            });
 
             function setupSection(section, index) {
                 const title = section.querySelector('.section-title');
@@ -4395,8 +4536,9 @@
                 const expandable = groups.filter(group => group.cards.length > previewSize);
                 const expanded = expandable.every(group => group.expanded);
                 toggleAll.hidden = !expandable.length;
-                toggleAll.textContent = expanded ? 'Collapse all' : 'Expand all';
+                toggleAll.textContent = expanded ? 'Show previews only' : 'Show all papers';
                 toggleAll.setAttribute('aria-expanded', expanded);
+                updateMobileTitles();
                 updateActiveNav();
             }
 
@@ -4409,6 +4551,7 @@
             function layoutPreviews() {
                 const columns = Number(getComputedStyle(groups[0].grid).getPropertyValue('--columns'));
                 if (previewSize === columns * 2) {
+                    updateMobileTitles();
                     updateActiveNav();
                     return;
                 }
@@ -4452,6 +4595,11 @@
                 });
             }
 
+            const content = document.querySelector('.content');
+            content.addEventListener('click', toggleTitle);
+            content.addEventListener('keydown', toggleTitle);
+            setupMobileLayout();
+            mobile.addEventListener('change', setupMobileLayout);
             layoutPreviews();
             window.addEventListener('resize', layoutPreviews);
             window.addEventListener('scroll', updateActiveNav);
