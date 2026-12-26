@@ -280,6 +280,7 @@
     <div class="main-container">
         <div class="sidebar">
             <ul class="nav-menu">
+                <li><a href="#industry technical reports" class="nav-link">Industry Technical Reports</a></li>
                 <li><a href="#articulated 3d" class="nav-link">Articulated 3D</a></li>
                 <li><a href="#mesh" class="nav-link">Mesh</a></li>
                 <li><a href="#implicit shape representations (sdf and occupancy fields, etc.)" class="nav-link">Implicit Shape</a></li>
@@ -292,10 +293,450 @@
                 <li><a href="#3d editing" class="nav-link">3D Editing</a></li>
                 <li><a href="#automatic rigging" class="nav-link">Automatic Rigging</a></li>
                 <li><a href="#others (not yet classified)" class="nav-link">Others</a></li>
-                <li><a href="#industry technical reports" class="nav-link">Industry Technical Reports</a></li>
             </ul>
         </div>
 <div class="content">
+
+    <!-- Industry Technical Reports Section -->
+    <div id="industry technical reports" class="section">
+        <h2 class="section-title" id="industry-technical-reports">Industry Technical Reports</h2>
+        <p>Selected industry research papers and technical reports on 3D assets and worlds, ordered by first submission to arXiv.</p>
+        <div class="cards-container">
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Martel.webp">
+                    <img src="assets/img/Martel.jpg" alt="A snowy town seen from above and from the street in the generated 3D world" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[World Labs] Martel: A Persistent 3D World Generator</div>
+                    <div class="card-info">2026-12</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.35454">Paper</a> <a href="https://www.worldlabs.ai/blog/martel">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HyWorld3.webp">
+                    <img src="assets/img/HyWorld3.jpg" alt="Hy World 3 panorama with a cathedral and surrounding generated scenes" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation</div>
+                    <div class="card-info">2026-12</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.34622">Paper</a> <a href="https://3d-models.hunyuan.tencent.com/world/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Twinkle3D.webp">
+                    <img src="assets/img/Twinkle3D.jpg" alt="Detailed reliefs and sculpted meshes of a dragon, a bust and other figures" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Hi3D] HI3D 3.0 (Twinkle3D): Object-specific 3D Asset Generation with High Resolution</div>
+                    <div class="card-info">2026-10</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2610.11685">Paper</a> <a href="https://mathmagic-official.github.io/twinkle3d/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Fysiverse3D.webp">
+                    <img src="assets/img/Fysiverse3D.jpg" alt="Three reconstructed robot figures with articulated parts" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Fysics AI] Fysiverse-3D-Vision Technical Report: Generating Executable 3D Worlds from Images through Unified Spatial Reasoning</div>
+                    <div class="card-info">2026-09</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2609.25741">Paper</a> <a href="https://github.com/Fysics-AI/Fysiverse-3D-Vision">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldClaw.webp">
+                    <img src="assets/img/WorldClaw.jpg" alt="A world map with four regions and ground-level views of each region" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] WorldClaw: Agentic 3D Open-World Generation at Scale</div>
+                    <div class="card-info">2026-08</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2608.05248">Paper</a> <a href="https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3DBuffalo.webp">
+                    <img src="assets/img/Hunyuan3DBuffalo.jpg" alt="An armored cat before and after an edit that replaces its head with a horse head" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D-Buffalo 1.0: A Unified Multimodal Model for Scalable 3D Generation, Understanding, and Editing</div>
+                    <div class="card-info">2026-08</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2608.02711">Paper</a> <a href="https://tencent-hunyuan.github.io/Hunyuan3D-Buffalo1.0/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Home3D.webp">
+                    <img src="assets/img/Home3D.jpg" alt="A furnished living room assembled from generated furniture models" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Alibaba] Home3D 1.0: A High-Fidelity Image-to-3D Asset Generation System for Interior Design</div>
+                    <div class="card-info">2026-06</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2606.27923">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CubePart.webp">
+                    <img src="assets/img/CubePart.jpg" alt="A castle on a turtle and examples of generated meshes split into named parts" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Roblox] CubePart: An Open-Vocabulary Part-Controllable 3D Generator</div>
+                    <div class="card-info">2026-05</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2605.28763">Paper</a> <a href="https://cubepart.github.io/">Project</a> <a href="https://github.com/Roblox/cube">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AssetGen.webp">
+                    <img src="assets/img/AssetGen.jpg" alt="Textured game assets including fantasy characters and animals" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Meta] AssetGen: Deployable 3D Asset Generation at Interactive Speed</div>
+                    <div class="card-info">2026-05</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2605.26137">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Seed3D2.webp">
+                    <img src="assets/img/Seed3D2.jpg" alt="A dollhouse and toy chest with functional parts shown in different colors" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[ByteDance] Seed3D 2.0: Advancing High-Fidelity Simulation-Ready 3D Content Generation</div>
+                    <div class="card-info">2026-04</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2605.13862">Paper</a> <a href="https://seed.bytedance.com/en/seed3d_2_0">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HYWorld2.webp">
+                    <img src="assets/img/HYWorld2.jpg" alt="A collection of generated worlds, each shown inside a sphere" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds</div>
+                    <div class="card-info">2026-04</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2604.14268">Paper</a> <a href="https://github.com/Tencent-Hunyuan/HY-World-2.0">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TRELLIS2.webp">
+                    <img src="assets/img/TRELLIS2.jpg" alt="A vine-covered gate and a mechanical walker with geometry and texture details" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Microsoft] TRELLIS.2: Native and Compact Structured Latents for 3D Generation</div>
+                    <div class="card-info">2025-12</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2512.14692">Paper</a> <a href="https://microsoft.github.io/TRELLIS.2/">Project</a> <a href="https://github.com/microsoft/TRELLIS.2">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SHARP.webp">
+                    <img src="assets/img/SHARP.jpg" alt="A synthesized view of a koala with a magnified patch of fur" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Apple] Sharp Monocular View Synthesis in Less Than a Second</div>
+                    <div class="card-info">2025-12</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2512.10685">Paper</a> <a href="https://apple-aiml-research.github.io/ml-sharp/">Project</a> <a href="https://github.com/apple-aiml-research/ml-sharp">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SAM3D.webp">
+                    <img src="assets/img/SAM3D.jpg" alt="A photograph of a room and the recovered 3D objects arranged within it" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Meta] SAM 3D: 3Dfy Anything in Images</div>
+                    <div class="card-info">2025-11</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2511.16624">Paper</a> <a href="https://ai.meta.com/sam3d/">Project</a> <a href="https://github.com/facebookresearch/sam-3d-objects">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Seed3D.webp">
+                    <img src="assets/img/Seed3D.jpg" alt="Simulation-ready assets generated by Seed3D 1.0" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[ByteDance] Seed3D 1.0: From Images to High-Fidelity Simulation-Ready 3D Assets</div>
+                    <div class="card-info">2025-10</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2510.19944">Paper</a> <a href="https://seed.bytedance.com/en/seed3d">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3D-Omni.webp">
+                    <img src="assets/img/Hunyuan3D-Omni.jpg" alt="Examples of controllable 3D generation with Hunyuan3D-Omni" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D-Omni: A Unified Framework for Controllable Generation of 3D Assets</div>
+                    <div class="card-info">2025-09</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2509.21245">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-Omni">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3DStudio.webp">
+                    <img src="assets/img/Hunyuan3DStudio.jpg" alt="A stylized street scene progressing from untextured geometry to a finished environment" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D Studio: End-to-End AI Pipeline for Game-Ready 3D Asset Generation</div>
+                    <div class="card-info">2025-09</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2509.12815">Paper</a> <a href="https://3d.hunyuan.tencent.com/">Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Matrix3D.webp">
+                    <img src="assets/img/Matrix3D.jpg" alt="A generated village with paths and markers for camera positions" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Skywork AI] Matrix-3D: Omnidirectional Explorable 3D World Generation</div>
+                    <div class="card-info">2025-08</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2508.08086">Paper</a> <a href="https://matrix-3d.github.io/">Project</a> <a href="https://github.com/SkyworkAI/Matrix-3D">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HunyuanWorld1.webp">
+                    <img src="assets/img/HunyuanWorld1.jpg" alt="Generated environments including a coastal town, a forest and a snowy mountain" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] HunyuanWorld 1.0: Generating Immersive, Explorable, and Interactive 3D Worlds from Words or Pixels</div>
+                    <div class="card-info">2025-07</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2507.21809">Paper</a> <a href="https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3D-2.5.webp">
+                    <img src="assets/img/Hunyuan3D-2.5.jpg" alt="Examples of fine geometric detail in Hunyuan3D 2.5 assets" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D 2.5: Towards High-Fidelity 3D Assets Generation with Ultimate Details</div>
+                    <div class="card-info">2025-06</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2506.16504">Paper</a> <a href="https://3d.hunyuan.tencent.com/">Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3D-2.1.webp">
+                    <img src="assets/img/Hunyuan3D-2.1.jpg" alt="Examples of textured assets with physically based materials from Hunyuan3D 2.1" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D 2.1: From Images to High-Fidelity 3D Assets with Production-Ready PBR Material</div>
+                    <div class="card-info">2025-06</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2506.15442">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Step1X3D.webp">
+                    <img src="assets/img/Step1X3D.jpg" alt="Rows of untextured and textured assets, including aircraft, furniture and characters" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[StepFun / LightIllusions] Step1X-3D: Towards High-Fidelity and Controllable Generation of Textured 3D Assets</div>
+                    <div class="card-info">2025-05</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2505.07747">Paper</a> <a href="https://stepfun-ai.github.io/Step1X-3D/">Project</a> <a href="https://github.com/stepfun-ai/Step1X-3D">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/RobloxCube.webp">
+                    <img src="assets/img/RobloxCube.jpg" alt="A generated winter village with snow-covered roofs and trees" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Roblox] Cube: A Roblox View of 3D Intelligence</div>
+                    <div class="card-info">2025-03</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2503.15475">Paper</a> <a href="https://github.com/Roblox/cube">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TripoSG.webp">
+                    <img src="assets/img/TripoSG.jpg" alt="A collection of shapes with corresponding colored objects on the right" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[VAST] TripoSG: High-Fidelity 3D Shape Synthesis using Large-Scale Rectified Flow Models</div>
+                    <div class="card-info">2025-02</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2502.06608">Paper</a> <a href="https://yg256li.github.io/TripoSG-Page/">Project</a> <a href="https://github.com/VAST-AI-Research/TripoSG">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3D-2.webp">
+                    <img src="assets/img/Hunyuan3D-2.jpg" alt="Textured 3D assets generated with Hunyuan3D 2.0" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation</div>
+                    <div class="card-info">2025-01</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2501.12202">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2">Code</a> <a href="https://3d.hunyuan.tencent.com/">Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SPAR3D.webp">
+                    <img src="assets/img/SPAR3D.jpg" alt="Generated objects including a toy train, a chair and a cactus" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Stability AI] SPAR3D: Stable Point-Aware Reconstruction of 3D Objects from Single Images</div>
+                    <div class="card-info">2025-01</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2501.04689">Paper</a> <a href="https://spar3d.github.io/">Project</a> <a href="https://github.com/Stability-AI/stable-point-aware-3d">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Edify3D.webp">
+                    <img src="assets/img/Edify3D.jpg" alt="Textured 3D models on a dark tiled floor" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[NVIDIA] Edify 3D: Scalable High-Quality 3D Asset Generation</div>
+                    <div class="card-info">2024-11</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2411.07135">Paper</a> <a href="https://research.nvidia.com/labs/cosmos-lab/edify-3d/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Hunyuan3D-1.webp">
+                    <img src="assets/img/Hunyuan3D-1.jpg" alt="Text-to-3D and image-to-3D examples from Hunyuan3D 1.0" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Tencent] Hunyuan3D 1.0: A Unified Framework for Text-to-3D and Image-to-3D Generation</div>
+                    <div class="card-info">2024-11</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2411.02293">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-1">Code</a> <a href="https://huggingface.co/spaces/Tencent/Hunyuan3D-1">Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SF3D.webp">
+                    <img src="assets/img/SF3D.jpg" alt="Reconstructed meshes of a school bus, a fox and other objects" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Stability AI] SF3D: Stable Fast 3D Mesh Reconstruction with UV-unwrapping and Illumination Disentanglement</div>
+                    <div class="card-info">2024-08</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2408.00653">Paper</a> <a href="https://stable-fast-3d.github.io/">Project</a> <a href="https://github.com/Stability-AI/stable-fast-3d">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Meta3DGen.webp">
+                    <img src="assets/img/Meta3DGen.jpg" alt="Textured 3D models of stylized animals, plants and food" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Meta] Meta 3D Gen</div>
+                    <div class="card-info">2024-07</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2407.02599">Paper</a> <a href="https://ai.meta.com/research/publications/meta-3d-gen/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TripoSR.webp">
+                    <img src="assets/img/TripoSR.jpg" alt="Reconstructed views of a child on a bicycle and a unicorn" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Stability AI / Tripo AI] TripoSR: Fast 3D Object Reconstruction from a Single Image</div>
+                    <div class="card-info">2024-03</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2403.02151">Paper</a> <a href="https://github.com/VAST-AI-Research/TripoSR">Code</a> <a href="https://huggingface.co/stabilityai/TripoSR">Model</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Articulated 3D Section -->
     <div id="articulated 3d" class="section">
@@ -305,7 +746,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/Instruct-Particulate.webp">
-                    <img src="assets/img/Instruct-Particulate.jpg" alt="Instruct-Particulate: Scaling Feed-Forward 3D Object Articulation with Kinematic Control" loading="eager" decoding="async">
+                    <img src="assets/img/Instruct-Particulate.jpg" alt="Instruct-Particulate: Scaling Feed-Forward 3D Object Articulation with Kinematic Control" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Instruct-Particulate: Scaling Feed-Forward 3D Object Articulation with Kinematic Control</div>
@@ -319,7 +760,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/Articraft.webp">
-                    <img src="assets/img/Articraft.jpg" alt="Articraft: An Agentic System for Scalable Articulated 3D Asset Generation" loading="eager" decoding="async">
+                    <img src="assets/img/Articraft.jpg" alt="Articraft: An Agentic System for Scalable Articulated 3D Asset Generation" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Articraft: An Agentic System for Scalable Articulated 3D Asset Generation</div>
@@ -333,7 +774,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/Particulate.webp">
-                    <img src="assets/img/Particulate.jpg" alt="Particulate: Feed-Forward 3D Object Articulation" loading="eager" decoding="async">
+                    <img src="assets/img/Particulate.jpg" alt="Particulate: Feed-Forward 3D Object Articulation" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Particulate: Feed-Forward 3D Object Articulation</div>
@@ -347,7 +788,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/PhysX-Anything.webp">
-                    <img src="assets/img/PhysX-Anything.jpg" alt="PhysX-Anything: Simulation-Ready Physical 3D Assets from Single Image" loading="eager" decoding="async">
+                    <img src="assets/img/PhysX-Anything.jpg" alt="PhysX-Anything: Simulation-Ready Physical 3D Assets from Single Image" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">PhysX-Anything: Simulation-Ready Physical 3D Assets from Single Image</div>
@@ -361,7 +802,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/URDF-Anything.webp">
-                    <img src="assets/img/URDF-Anything.jpg" alt="URDF-Anything: Constructing Articulated Objects with 3D Multimodal Language Model" loading="eager" decoding="async">
+                    <img src="assets/img/URDF-Anything.jpg" alt="URDF-Anything: Constructing Articulated Objects with 3D Multimodal Language Model" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">URDF-Anything: Constructing Articulated Objects with 3D Multimodal Language Model</div>
@@ -375,7 +816,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/DreamArt.webp">
-                    <img src="assets/img/DreamArt.jpg" alt="DreamArt: Generating Interactable Articulated Objects from a Single Image" loading="eager" decoding="async">
+                    <img src="assets/img/DreamArt.jpg" alt="DreamArt: Generating Interactable Articulated Objects from a Single Image" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">DreamArt: Generating Interactable Articulated Objects from a Single Image</div>
@@ -3751,447 +4192,6 @@
                 </div>
             </div>
         
-        </div>
-    </div>
-    
-    <!-- Industry Technical Reports Section -->
-    <div id="industry technical reports" class="section">
-        <h2 class="section-title" id="industry-technical-reports">Industry Technical Reports</h2>
-        <p>Selected industry research papers and technical reports on 3D assets and worlds, ordered by first submission to arXiv.</p>
-        <div class="cards-container">
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Martel.webp">
-                    <img src="assets/img/Martel.jpg" alt="A snowy town seen from above and from the street in the generated 3D world" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[World Labs] Martel: A Persistent 3D World Generator</div>
-                    <div class="card-info">2026-12</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2612.35454">Paper</a> <a href="https://www.worldlabs.ai/blog/martel">Blog</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/HyWorld3.webp">
-                    <img src="assets/img/HyWorld3.jpg" alt="Hy World 3 panorama with a cathedral and surrounding generated scenes" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation</div>
-                    <div class="card-info">2026-12</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2612.34622">Paper</a> <a href="https://3d-models.hunyuan.tencent.com/world/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Twinkle3D.webp">
-                    <img src="assets/img/Twinkle3D.jpg" alt="Detailed reliefs and sculpted meshes of a dragon, a bust and other figures" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Hi3D] HI3D 3.0 (Twinkle3D): Object-specific 3D Asset Generation with High Resolution</div>
-                    <div class="card-info">2026-10</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2610.11685">Paper</a> <a href="https://mathmagic-official.github.io/twinkle3d/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Fysiverse3D.webp">
-                    <img src="assets/img/Fysiverse3D.jpg" alt="Three reconstructed robot figures with articulated parts" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Fysics AI] Fysiverse-3D-Vision Technical Report: Generating Executable 3D Worlds from Images through Unified Spatial Reasoning</div>
-                    <div class="card-info">2026-09</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2609.25741">Paper</a> <a href="https://github.com/Fysics-AI/Fysiverse-3D-Vision">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/WorldClaw.webp">
-                    <img src="assets/img/WorldClaw.jpg" alt="A world map with four regions and ground-level views of each region" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] WorldClaw: Agentic 3D Open-World Generation at Scale</div>
-                    <div class="card-info">2026-08</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2608.05248">Paper</a> <a href="https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3DBuffalo.webp">
-                    <img src="assets/img/Hunyuan3DBuffalo.jpg" alt="An armored cat before and after an edit that replaces its head with a horse head" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D-Buffalo 1.0: A Unified Multimodal Model for Scalable 3D Generation, Understanding, and Editing</div>
-                    <div class="card-info">2026-08</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2608.02711">Paper</a> <a href="https://tencent-hunyuan.github.io/Hunyuan3D-Buffalo1.0/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Home3D.webp">
-                    <img src="assets/img/Home3D.jpg" alt="A furnished living room assembled from generated furniture models" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Alibaba] Home3D 1.0: A High-Fidelity Image-to-3D Asset Generation System for Interior Design</div>
-                    <div class="card-info">2026-06</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2606.27923">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/CubePart.webp">
-                    <img src="assets/img/CubePart.jpg" alt="A castle on a turtle and examples of generated meshes split into named parts" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Roblox] CubePart: An Open-Vocabulary Part-Controllable 3D Generator</div>
-                    <div class="card-info">2026-05</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2605.28763">Paper</a> <a href="https://cubepart.github.io/">Project</a> <a href="https://github.com/Roblox/cube">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/AssetGen.webp">
-                    <img src="assets/img/AssetGen.jpg" alt="Textured game assets including fantasy characters and animals" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Meta] AssetGen: Deployable 3D Asset Generation at Interactive Speed</div>
-                    <div class="card-info">2026-05</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2605.26137">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Seed3D2.webp">
-                    <img src="assets/img/Seed3D2.jpg" alt="A dollhouse and toy chest with functional parts shown in different colors" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[ByteDance] Seed3D 2.0: Advancing High-Fidelity Simulation-Ready 3D Content Generation</div>
-                    <div class="card-info">2026-04</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2605.13862">Paper</a> <a href="https://seed.bytedance.com/en/seed3d_2_0">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/HYWorld2.webp">
-                    <img src="assets/img/HYWorld2.jpg" alt="A collection of generated worlds, each shown inside a sphere" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds</div>
-                    <div class="card-info">2026-04</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2604.14268">Paper</a> <a href="https://github.com/Tencent-Hunyuan/HY-World-2.0">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/TRELLIS2.webp">
-                    <img src="assets/img/TRELLIS2.jpg" alt="A vine-covered gate and a mechanical walker with geometry and texture details" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Microsoft] TRELLIS.2: Native and Compact Structured Latents for 3D Generation</div>
-                    <div class="card-info">2025-12</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2512.14692">Paper</a> <a href="https://microsoft.github.io/TRELLIS.2/">Project</a> <a href="https://github.com/microsoft/TRELLIS.2">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/SHARP.webp">
-                    <img src="assets/img/SHARP.jpg" alt="A synthesized view of a koala with a magnified patch of fur" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Apple] Sharp Monocular View Synthesis in Less Than a Second</div>
-                    <div class="card-info">2025-12</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2512.10685">Paper</a> <a href="https://apple-aiml-research.github.io/ml-sharp/">Project</a> <a href="https://github.com/apple-aiml-research/ml-sharp">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/SAM3D.webp">
-                    <img src="assets/img/SAM3D.jpg" alt="A photograph of a room and the recovered 3D objects arranged within it" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Meta] SAM 3D: 3Dfy Anything in Images</div>
-                    <div class="card-info">2025-11</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2511.16624">Paper</a> <a href="https://ai.meta.com/sam3d/">Project</a> <a href="https://github.com/facebookresearch/sam-3d-objects">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Seed3D.webp">
-                    <img src="assets/img/Seed3D.jpg" alt="Simulation-ready assets generated by Seed3D 1.0" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[ByteDance] Seed3D 1.0: From Images to High-Fidelity Simulation-Ready 3D Assets</div>
-                    <div class="card-info">2025-10</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2510.19944">Paper</a> <a href="https://seed.bytedance.com/en/seed3d">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3D-Omni.webp">
-                    <img src="assets/img/Hunyuan3D-Omni.jpg" alt="Examples of controllable 3D generation with Hunyuan3D-Omni" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D-Omni: A Unified Framework for Controllable Generation of 3D Assets</div>
-                    <div class="card-info">2025-09</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2509.21245">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-Omni">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3DStudio.webp">
-                    <img src="assets/img/Hunyuan3DStudio.jpg" alt="A stylized street scene progressing from untextured geometry to a finished environment" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D Studio: End-to-End AI Pipeline for Game-Ready 3D Asset Generation</div>
-                    <div class="card-info">2025-09</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2509.12815">Paper</a> <a href="https://3d.hunyuan.tencent.com/">Website</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Matrix3D.webp">
-                    <img src="assets/img/Matrix3D.jpg" alt="A generated village with paths and markers for camera positions" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Skywork AI] Matrix-3D: Omnidirectional Explorable 3D World Generation</div>
-                    <div class="card-info">2025-08</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2508.08086">Paper</a> <a href="https://matrix-3d.github.io/">Project</a> <a href="https://github.com/SkyworkAI/Matrix-3D">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/HunyuanWorld1.webp">
-                    <img src="assets/img/HunyuanWorld1.jpg" alt="Generated environments including a coastal town, a forest and a snowy mountain" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] HunyuanWorld 1.0: Generating Immersive, Explorable, and Interactive 3D Worlds from Words or Pixels</div>
-                    <div class="card-info">2025-07</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2507.21809">Paper</a> <a href="https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3D-2.5.webp">
-                    <img src="assets/img/Hunyuan3D-2.5.jpg" alt="Examples of fine geometric detail in Hunyuan3D 2.5 assets" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D 2.5: Towards High-Fidelity 3D Assets Generation with Ultimate Details</div>
-                    <div class="card-info">2025-06</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2506.16504">Paper</a> <a href="https://3d.hunyuan.tencent.com/">Website</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3D-2.1.webp">
-                    <img src="assets/img/Hunyuan3D-2.1.jpg" alt="Examples of textured assets with physically based materials from Hunyuan3D 2.1" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D 2.1: From Images to High-Fidelity 3D Assets with Production-Ready PBR Material</div>
-                    <div class="card-info">2025-06</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2506.15442">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Step1X3D.webp">
-                    <img src="assets/img/Step1X3D.jpg" alt="Rows of untextured and textured assets, including aircraft, furniture and characters" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[StepFun / LightIllusions] Step1X-3D: Towards High-Fidelity and Controllable Generation of Textured 3D Assets</div>
-                    <div class="card-info">2025-05</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2505.07747">Paper</a> <a href="https://stepfun-ai.github.io/Step1X-3D/">Project</a> <a href="https://github.com/stepfun-ai/Step1X-3D">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/RobloxCube.webp">
-                    <img src="assets/img/RobloxCube.jpg" alt="A generated winter village with snow-covered roofs and trees" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Roblox] Cube: A Roblox View of 3D Intelligence</div>
-                    <div class="card-info">2025-03</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2503.15475">Paper</a> <a href="https://github.com/Roblox/cube">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/TripoSG.webp">
-                    <img src="assets/img/TripoSG.jpg" alt="A collection of shapes with corresponding colored objects on the right" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[VAST] TripoSG: High-Fidelity 3D Shape Synthesis using Large-Scale Rectified Flow Models</div>
-                    <div class="card-info">2025-02</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2502.06608">Paper</a> <a href="https://yg256li.github.io/TripoSG-Page/">Project</a> <a href="https://github.com/VAST-AI-Research/TripoSG">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3D-2.webp">
-                    <img src="assets/img/Hunyuan3D-2.jpg" alt="Textured 3D assets generated with Hunyuan3D 2.0" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation</div>
-                    <div class="card-info">2025-01</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2501.12202">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2">Code</a> <a href="https://3d.hunyuan.tencent.com/">Website</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/SPAR3D.webp">
-                    <img src="assets/img/SPAR3D.jpg" alt="Generated objects including a toy train, a chair and a cactus" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Stability AI] SPAR3D: Stable Point-Aware Reconstruction of 3D Objects from Single Images</div>
-                    <div class="card-info">2025-01</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2501.04689">Paper</a> <a href="https://spar3d.github.io/">Project</a> <a href="https://github.com/Stability-AI/stable-point-aware-3d">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Edify3D.webp">
-                    <img src="assets/img/Edify3D.jpg" alt="Textured 3D models on a dark tiled floor" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[NVIDIA] Edify 3D: Scalable High-Quality 3D Asset Generation</div>
-                    <div class="card-info">2024-11</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2411.07135">Paper</a> <a href="https://research.nvidia.com/labs/cosmos-lab/edify-3d/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Hunyuan3D-1.webp">
-                    <img src="assets/img/Hunyuan3D-1.jpg" alt="Text-to-3D and image-to-3D examples from Hunyuan3D 1.0" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Tencent] Hunyuan3D 1.0: A Unified Framework for Text-to-3D and Image-to-3D Generation</div>
-                    <div class="card-info">2024-11</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2411.02293">Paper</a> <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-1">Code</a> <a href="https://huggingface.co/spaces/Tencent/Hunyuan3D-1">Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/SF3D.webp">
-                    <img src="assets/img/SF3D.jpg" alt="Reconstructed meshes of a school bus, a fox and other objects" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Stability AI] SF3D: Stable Fast 3D Mesh Reconstruction with UV-unwrapping and Illumination Disentanglement</div>
-                    <div class="card-info">2024-08</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2408.00653">Paper</a> <a href="https://stable-fast-3d.github.io/">Project</a> <a href="https://github.com/Stability-AI/stable-fast-3d">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Meta3DGen.webp">
-                    <img src="assets/img/Meta3DGen.jpg" alt="Textured 3D models of stylized animals, plants and food" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Meta] Meta 3D Gen</div>
-                    <div class="card-info">2024-07</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2407.02599">Paper</a> <a href="https://ai.meta.com/research/publications/meta-3d-gen/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/TripoSR.webp">
-                    <img src="assets/img/TripoSR.jpg" alt="Reconstructed views of a child on a bicycle and a unicorn" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">[Stability AI / Tripo AI] TripoSR: Fast 3D Object Reconstruction from a Single Image</div>
-                    <div class="card-info">2024-03</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2403.02151">Paper</a> <a href="https://github.com/VAST-AI-Research/TripoSR">Code</a> <a href="https://huggingface.co/stabilityai/TripoSR">Model</a>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
     </div>
