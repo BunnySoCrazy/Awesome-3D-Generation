@@ -1,7 +1,7 @@
 # Awesome 3D Generation [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
 > 🎯 A curated list of papers on 3D generation with visual previews - see research at a glance.
 
-> 🌟 Papers are organized by different 3D representations: Mesh, SDF (Signed Distance Function), Point Cloud, NeRF, and more.
+> 🌟 Browse by representation or task. Geometry papers are grouped by what defines the shape before mesh export. A sparse grid of signed distances still defines an implicit surface.
 
 > 📚 We also include papers that, while not strictly about generation, demonstrate valuable techniques and insights for 3D generation research.
 
@@ -11,7 +11,7 @@
 
 
 #### 📚 Topics
-[Industry Technical Reports](#industry-technical-reports) • [Articulated 3D](#articulated-3d) • [Mesh](#mesh) • [Implicit Shape Representations](#implicit-shape-representations-sdf-and-occupancy-fields-etc) • [Point Cloud](#point-cloud) • [NeRF](#nerf) • [3D Gaussian Splatting](#3d-gaussian-splatting) • [CAD](#cad) • [Voxel](#voxel) • [Part-based 3D](#part-based-3d) • [3D Editing](#3d-editing) • [Automatic Rigging](#automatic-rigging) • [Others](#others-not-yet-classified)
+[Industry Technical Reports](#industry-technical-reports) • [Articulated 3D](#articulated-3d) • [Native Meshes](#native-meshes) • [Implicit Fields](#implicit-fields) • [Voxel Representations](#voxel-representations) • [Point Cloud](#point-cloud) • [NeRF](#nerf) • [3D Gaussian Splatting](#3d-gaussian-splatting) • [CAD](#cad) • [Part-based 3D](#part-based-3d) • [3D Editing](#3d-editing) • [Automatic Rigging](#automatic-rigging) • [Others](#others-not-yet-classified)
 
 ## Industry Technical Reports
 
@@ -51,7 +51,6 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/Meta3DGen.jpg" alt="Textured 3D models of stylized animals, plants and food" width="300"> | **[Meta]** Meta 3D Gen | 2024-07 | [Paper](https://arxiv.org/pdf/2407.02599) <br> [Project](https://ai.meta.com/research/publications/meta-3d-gen/) |
 | <img src="assets/img/TripoSR.jpg" alt="Reconstructed views of a child on a bicycle and a unicorn" width="300"> | **[Stability AI / Tripo AI]** TripoSR: Fast 3D Object Reconstruction from a Single Image | 2024-03 | [Paper](https://arxiv.org/pdf/2403.02151) <br> [Code](https://github.com/VAST-AI-Research/TripoSR) <br> [Model](https://huggingface.co/stabilityai/TripoSR) |
 
-
 ## Articulated 3D
 
 | Preview | Title | Publication | Links |
@@ -68,91 +67,133 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/CAGE.jpg" width="300"> | CAGE: Controllable Articulation GEneration | CVPR 2024 | [Paper](https://arxiv.org/pdf/2312.09570) <br> [Project](https://3dlg-hcvc.github.io/cage/) <br> [Code](https://github.com/3dlg-hcvc/cage) |
 | <img src="assets/img/NAP.jpg" width="300"> | NAP: Neural 3D Articulated Object Prior | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2305.16315) <br> [Project](https://jiahuilei.com/projects/nap/) <br> [Code](https://github.com/JiahuiLei/NAP) |
 
+<a id="mesh"></a>
 
-## Mesh
+## Native Meshes
 
 | Preview | Title | Publication | Links |
 |:---:|:---|:---:|:---:|
+| <img src="assets/img/BVHMesh.jpg" alt="Pastel wireframe meshes surrounding a robot with visible face connectivity" width="300"> | BVHMesh: Face-First Mesh Generation on a Bounding Volume Hierarchy | arXiv 2026 | [Paper](https://arxiv.org/pdf/2612.33031) <br> [Code](https://github.com/sig-pku/BvhMesh) |
+| <img src="assets/img/Kiln.jpg" alt="A dragon mesh with blue and orange wings and wireframe details" width="300"> | Kiln: Asynchronous Flow for Artist Mesh Generation, Editing, and Refinement | arXiv 2026 | [Paper](https://arxiv.org/pdf/2611.37349) |
+| <img src="assets/img/TaoFlowForge.jpg" alt="Wireframe models of furniture, props and figures" width="300"> | TaoFlowForge: Progressive Native Mesh Generation via Cascaded Flow Matching | arXiv 2026 | [Paper](https://arxiv.org/pdf/2609.37139) <br> [Blog](https://alibaba.github.io/Taobao3D/blog/taoflowforge/) |
 | <img src="assets/img/MeshyT2.jpg" width="300"> | Meshy T2: Fast Native Mesh Generation with Flow Matching | arXiv 2026 | [Paper](https://arxiv.org/pdf/2607.28675) <br> [Code](https://github.com/meshy-dev/meshy-t2) |
 | <img src="assets/img/Nexus.jpg" width="300"> | Nexus: Native Mesh Generation with Diffusion | ACM TOG 2026 | [Paper](https://arxiv.org/pdf/2607.13563) |
 | <img src="assets/img/LATO2.jpg" width="300"> | LATO.2: Factorized 3D Mesh Generation with Vertex and Topology Flow | arXiv 2026 | [Paper](https://arxiv.org/pdf/2607.10623) <br> [Code](https://github.com/LoHhhha/LATO.2) |
-| <img src="assets/img/MeshBDF.jpg" width="300"> | Mesh BDF: Barycentric Dominance Field for 3D Native Mesh Generation | arXiv 2026 | [Paper](https://arxiv.org/pdf/2606.31777) <br> [Project](https://gaochao-s.github.io/pages/MeshBDF/) <br> [Code](https://github.com/gaochao-s/MeshBDF) |
-| <img src="assets/img/PolyFlow.jpg" width="300"> | PolyFlow: Continuous Topology Embedding Flow Matching for Artist-style Mesh Generation | arXiv 2026 | [Paper](https://arxiv.org/pdf/2606.30673) |
+| <img src="assets/img/MeshBDF.jpg" width="300"> | Mesh BDF: Barycentric Dominance Field for 3D Native Mesh Generation | NeurIPS 2026 | [Paper](https://arxiv.org/pdf/2606.31777) <br> [Project](https://gaochao-s.github.io/pages/MeshBDF/) <br> [Code](https://github.com/gaochao-s/MeshBDF) |
+| <img src="assets/img/PolyFlow.jpg" width="300"> | PolyFlow: Continuous Topology Embedding Flow Matching for Artist-style Mesh Generation | SIGGRAPH Asia 2026 | [Paper](https://arxiv.org/pdf/2606.30673) |
 | <img src="assets/img/MeshFlow.jpg" width="300"> | MeshFlow: Mesh Generation with Equivariant Flow Matching | SIGGRAPH 2026 | [Paper](https://arxiv.org/pdf/2606.23489) <br> [Project](https://qiisun.github.io/MeshFlow) <br> [Code](https://github.com/qiisun/MeshFlow) |
 | <img src="assets/img/LATO.jpg" width="300"> | LATO: 3D Mesh Flow Matching with Structured TOpology Preserving LAtents | ICML 2026 | [Paper](https://arxiv.org/pdf/2603.06357) <br> [Project](https://tianhaozhao668.github.io/LATO/) <br> [Code](https://github.com/TianhaoZhao668/LATO) |
-| <img src="assets/img/AssetFormer.jpg" width="300"> | AssetFormer: Modular 3D Assets Generation with Autoregressive Transformer | ICLR 2026 | [Paper](https://arxiv.org/pdf/2602.12100) |
-| <img src="assets/img/MeshMosaic.jpg" width="300"> | MeshMosaic: Scaling Artist Mesh Generation via Local-to-Global Assembly | arXiv 2025 | [Paper](https://arxiv.org/pdf/2509.19995) <br> [Project](https://xrvitd.github.io/MeshMosaic/index.html) <br> [Code](https://github.com/Xrvitd/MeshMosaic) |
-| <img src="assets/img/MeshCraft.jpg" width="300"> | MeshCraft: Exploring Efficient and Controllable Mesh Generation with Flow-based DiTs | arXiv 2025 | [Paper](https://arxiv.org/pdf/2503.23022) |
-| <img src="assets/img/QuadGPT.jpg" width="300"> | QuadGPT: Native Quadrilateral Mesh Generation with Autoregressive Models | arXiv 2025 | [Paper](https://arxiv.org/pdf/2509.21420) |
-| <img src="assets/img/ARMesh.jpg" width="300"> | ARMesh: Autoregressive Mesh Generation via Next-Level-of-Detail Prediction | arXiv 2025 | [Paper](https://arxiv.org/pdf/2509.20824) <br> [Project](https://jblei.site/proj/armesh) |
-| <img src="assets/img/MeshCoder.jpg" width="300"> | MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds | arXiv 2025 | [Paper](https://arxiv.org/pdf/2508.14879) <br> [Project](https://daibingquan.github.io/MeshCoder/) <br> [Code](https://github.com/InternRobotics/MeshCoder) |
-| <img src="assets/img/VertexRegen.jpg" width="300"> | VertexRegen: Mesh Generation with Continuous Level of Detail | arXiv 2025 | [Paper](https://arxiv.org/pdf/2508.09062) <br> [Project](https://vertexregen.github.io/) |
-| <img src="assets/img/FastMesh.jpg" width="300"> | FastMesh: Efficient Artistic Mesh Generation via Component Decoupling | arXiv 2025 | [Paper](https://arxiv.org/pdf/2508.19188) |
-| <img src="assets/img/LLaMAMesh.jpg" width="300"> | LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models | arXiv 2024 | [Paper](https://arxiv.org/pdf/2411.09595) <br> [Code](https://github.com/nv-tlabs/LLaMA-Mesh) <br> [Demo](https://huggingface.co/spaces/Zhengyi/LLaMA-Mesh) |
+| <img src="assets/img/QuadGPT.jpg" width="300"> | QuadGPT: Native Quadrilateral Mesh Generation with Autoregressive Models | ICLR 2026 | [Paper](https://arxiv.org/pdf/2509.21420) |
+| <img src="assets/img/ARMesh.jpg" width="300"> | ARMesh: Autoregressive Mesh Generation via Next-Level-of-Detail Prediction | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2509.20824) <br> [Project](https://jblei.site/proj/armesh) |
+| <img src="assets/img/MeshMosaic.jpg" width="300"> | MeshMosaic: Scaling Artist Mesh Generation via Local-to-Global Assembly | CVPR 2026 | [Paper](https://arxiv.org/pdf/2509.19995) <br> [Project](https://xrvitd.github.io/MeshMosaic/index.html) <br> [Code](https://github.com/Xrvitd/MeshMosaic) |
+| <img src="assets/img/FastMesh.jpg" width="300"> | FastMesh: Efficient Artistic Mesh Generation via Component Decoupling | 3DV 2026 | [Paper](https://arxiv.org/pdf/2508.19188) |
+| <img src="assets/img/VertexRegen.jpg" width="300"> | VertexRegen: Mesh Generation with Continuous Level of Detail | ICCV 2025 | [Paper](https://arxiv.org/pdf/2508.09062) <br> [Project](https://vertexregen.github.io/) |
+| <img src="assets/img/MeshSilksong.jpg" width="300"> | Topology-Preserved Auto-regressive Mesh Generation in the Manner of Weaving Silk | ICLR 2026 | [Paper](https://arxiv.org/pdf/2507.02477) |
+| <img src="assets/img/MeshRFT.jpg" width="300"> | Mesh-RFT: Enhancing Mesh Generation via Fine-grained Reinforcement Fine-Tuning | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2505.16761) |
 | <img src="assets/img/FreeMesh.jpg" width="300"> | FreeMesh: Boosting Mesh Generation with Coordinates Merging | ICML 2025 | [Paper](https://arxiv.org/pdf/2505.13573) |
-| <img src="assets/img/MeshRFT.jpg" width="300"> | Mesh-RFT: Enhancing Mesh Generation via Fine-grained Reinforcement Fine-Tuning | arXiv 2025 | [Paper](https://arxiv.org/pdf/2505.16761) |
-| <img src="assets/img/ScalingMesh.jpg" width="300"> | Scaling mesh generation via compressive tokenization | CVPR 2025 | [Paper](https://arxiv.org/pdf/2411.07025) <br> [Project](https://whaohan.github.io/bpt/) <br> [Code](https://github.com/tencent-hunyuan/bpt) |
+| <img src="assets/img/MeshCraft.jpg" width="300"> | MeshCraft: Exploring Efficient and Controllable Mesh Generation with Flow-based DiTs | arXiv 2025 | [Paper](https://arxiv.org/pdf/2503.23022) |
 | <img src="assets/img/iFlame.jpg" width="300"> | iFlame: Interleaving Full and Linear Attention for Efficient Mesh Generation | arXiv 2025 | [Paper](https://arxiv.org/pdf/2503.16653) <br> [Code](https://github.com/hanxiaowang00/iFlame) |
-| <img src="assets/img/MeshSilksong.jpg" width="300"> | Mesh Silksong: Auto-Regressive Mesh Generation as Weaving Silk | arXiv 2025 | [Paper](https://arxiv.org/pdf/2507.02477) |
-| <img src="assets/img/MeshPad.jpg" width="300"> | MeshPad: Interactive Sketch-Conditioned Artist-Designed Mesh Generation and Editing | arXiv 2025 | [Paper](https://arxiv.org/pdf/2503.01425) <br> [Project](https://derkleineli.github.io/meshpad/) |
 | <img src="assets/img/DeepMesh.jpg" width="300"> | DeepMesh: Auto-Regressive Artist-mesh Creation with Reinforcement Learning | ICCV 2025 | [Paper](https://arxiv.org/pdf/2503.15265) <br> [Project](https://zhaorw02.github.io/DeepMesh/) <br> [Code](https://github.com/zhaorw02/DeepMesh) |
-| <img src="assets/img/EdgeRunner.jpg" width="300"> | EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation | ICLR 2025 | [Paper](https://arxiv.org/pdf/2409.18114) <br> [Code](https://github.com/NVlabs/EdgeRunner) |
+| <img src="assets/img/TreeMeshGPT.jpg" width="300"> | TreeMeshGPT: Artistic Mesh Generation with Autoregressive Tree Sequencing | CVPR 2025 | [Paper](https://arxiv.org/pdf/2503.11629) |
+| <img src="assets/img/MeshPad.jpg" width="300"> | MeshPad: Interactive Sketch-Conditioned Artist-Reminiscent Mesh Generation and Editing | ICCV 2025 | [Paper](https://arxiv.org/pdf/2503.01425) <br> [Project](https://derkleineli.github.io/meshpad/) |
 | <img src="assets/img/MeshArt.jpg" width="300"> | MeshArt: Generating Articulated Meshes with Structure-guided Transformers | CVPR 2025 | [Paper](https://arxiv.org/pdf/2412.11596) <br> [Code](https://github.com/DaoyiG/MeshArt) |
-| <img src="assets/img/TreeMeshGPT.jpg" width="300"> | TreeMeshGPT: Topology-Aware Mesh Generation with Tree-Structured Graph Priors | CVPR 2025 | [Paper](https://arxiv.org/pdf/2503.11629) |
 | <img src="assets/img/Meshtron.jpg" width="300"> | Meshtron: High-Fidelity, Artist-Like 3D Mesh Generation at Scale | arXiv 2024 | [Paper](https://arxiv.org/pdf/2412.09548) <br> [Project](https://meshtron.github.io/) |
-| <img src="assets/img/MeshAnythingV2.jpg" width="300"> | MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization | ICCV 2025 | [Paper](https://arxiv.org/pdf/2408.02555) <br> [Project](https://buaacyw.github.io/meshanything-v2/) <br> [Code](https://github.com/buaacyw/MeshAnything) |
-| <img src="assets/img/MeshXL.jpg" width="300"> | MeshXL: Neural Coordinate Field for Generative 3D Foundation Models | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2405.20853) <br> [Code](https://github.com/OpenMeshLab/MeshXL) |
+| <img src="assets/img/LLaMAMesh.jpg" width="300"> | LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models | arXiv 2024 | [Paper](https://arxiv.org/pdf/2411.09595) <br> [Code](https://github.com/nv-tlabs/LLaMA-Mesh) <br> [Demo](https://huggingface.co/spaces/Zhengyi/LLaMA-Mesh) |
+| <img src="assets/img/ScalingMesh.jpg" width="300"> | Scaling Mesh Generation via Compressive Tokenization | CVPR 2025 | [Paper](https://arxiv.org/pdf/2411.07025) <br> [Project](https://whaohan.github.io/bpt/) <br> [Code](https://github.com/tencent-hunyuan/bpt) |
 | <img src="assets/img/SpaceMesh.jpg" width="300"> | SpaceMesh: A Continuous Representation for Learning Manifold Surface Meshes | SIGGRAPH Asia 2024 | [Paper](https://arxiv.org/pdf/2409.20562) <br> [Project](https://research.nvidia.com/labs/toronto-ai/space-mesh/) |
-| <img src="assets/img/PivotMesh.jpg" width="300"> | PivotMesh: Generic 3D Mesh Generation via Pivot Vertices Guidance | ICLR 2025 | [Paper](https://arxiv.org/pdf/2405.16890) <br> [Project](https://whaohan.github.io/pivotmesh/) <br> [Code](https://github.com/whaohan/pivotmesh) |
+| <img src="assets/img/EdgeRunner.jpg" width="300"> | EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation | ICLR 2025 | [Paper](https://arxiv.org/pdf/2409.18114) <br> [Code](https://github.com/NVlabs/EdgeRunner) |
+| <img src="assets/img/MeshAnythingV2.jpg" width="300"> | MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization | ICCV 2025 | [Paper](https://arxiv.org/pdf/2408.02555) <br> [Project](https://buaacyw.github.io/meshanything-v2/) <br> [Code](https://github.com/buaacyw/MeshAnything) |
 | <img src="assets/img/MeshAnything.jpg" width="300"> | MeshAnything: Artist-Created Mesh Generation with Autoregressive Transformers | ICLR 2025 | [Paper](https://arxiv.org/pdf/2406.10163) <br> [Project](https://buaacyw.github.io/mesh-anything/) <br> [Code](https://github.com/buaacyw/MeshAnything) |
-| <img src="assets/img/MeshGPT.jpg" width="300"> | MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers | CVPR 2024 | [Paper](https://arxiv.org/pdf/2311.15475) <br> [Code](https://github.com/lucidrains/meshgpt-pytorch) |
+| <img src="assets/img/MeshXL.jpg" width="300"> | MeshXL: Neural Coordinate Field for Generative 3D Foundation Models | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2405.20853) <br> [Code](https://github.com/OpenMeshLab/MeshXL) |
+| <img src="assets/img/PivotMesh.jpg" width="300"> | PivotMesh: Generic 3D Mesh Generation via Pivot Vertices Guidance | ICLR 2025 | [Paper](https://arxiv.org/pdf/2405.16890) <br> [Project](https://whaohan.github.io/pivotmesh/) <br> [Code](https://github.com/whaohan/pivotmesh) |
 | <img src="assets/img/PolyDiff.jpg" width="300"> | PolyDiff: Generating 3D Polygonal Meshes with Diffusion Models | arXiv 2023 | [Paper](https://arxiv.org/pdf/2312.11417) |
+| <img src="assets/img/MeshGPT.jpg" width="300"> | MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers | CVPR 2024 | [Paper](https://arxiv.org/pdf/2311.15475) <br> [Code](https://github.com/lucidrains/meshgpt-pytorch) |
 | <img src="assets/img/PolyGen.jpg" width="300"> | PolyGen: An Autoregressive Generative Model of 3D Meshes | ICML 2020 | [Paper](https://arxiv.org/pdf/2002.10880) <br> [Code](https://github.com/google-deepmind/deepmind-research/tree/master/polygen) |
 
+<a id="implicit-shape-representations-sdf-and-occupancy-fields-etc"></a>
 
-## Implicit Shape Representations (SDF and Occupancy Fields, etc.)
+## Implicit Fields
 
 | Preview | Title | Publication | Links |
 |:---:|:---|:---:|:---:|
-| <img src="assets/img/ActionMesh.jpg" width="300"> | ActionMesh: Animated 3D Mesh Generation with Temporal 3D Diffusion | arXiv 2026 | [Paper](https://arxiv.org/pdf/2601.16148) <br> [Project](https://remysabathier.github.io/actionmesh/) <br> [Code](https://github.com/facebookresearch/actionmesh) |
+| <img src="assets/img/Direct3DV3.jpg" alt="Detailed untextured models of figures, a house and a car in an outdoor scene" width="300"> | Direct3D-V3: Latent-Free Diffusion Transformers in the Native Voxel Domain | SIGGRAPH Asia 2026 | [Paper](https://arxiv.org/pdf/2611.26511) <br> [Project](https://dreamtechai.github.io/Direct3D-V3/) <br> [Code](https://github.com/DreamTechAI/Direct3D-V3) |
+| <img src="assets/img/SILSA.jpg" alt="Generated mechanical figures with close-ups of thin structures" width="300"> | SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation | NeurIPS 2026 | [Paper](https://arxiv.org/pdf/2610.02201) |
+| <img src="assets/img/MSVSVAE.jpg" alt="Reconstructed winged statues and armored figures with fine surface detail" width="300"> | MSVS-VAE: Multi-Scale Anchored VecSet for High-Fidelity 3D Reconstruction | ECCV 2026 | [Paper](https://arxiv.org/pdf/2607.24436) |
+| <img src="assets/img/ActionMesh.jpg" width="300"> | ActionMesh: Animated 3D Mesh Generation with Temporal 3D Diffusion | CVPR 2026 | [Paper](https://arxiv.org/pdf/2601.16148) <br> [Project](https://remysabathier.github.io/actionmesh/) <br> [Code](https://github.com/facebookresearch/actionmesh) |
 | <img src="assets/img/UltraShape.jpg" width="300"> | UltraShape 1.0: High-Fidelity 3D Shape Generation via Scalable Geometric Refinement | arXiv 2025 | [Paper](https://arxiv.org/pdf/2512.21185) <br> [Project](https://pku-yuangroup.github.io/UltraShape-1.0/) <br> [Code](https://github.com/PKU-YuanGroup/UltraShape-1.0) |
-| <img src="assets/img/LATTICE.jpg" width="300"> | LATTICE: Democratize High-Fidelity 3D Generation at Scale | arXiv 2025 | [Paper](https://arxiv.org/pdf/2512.03052) <br> [Project](https://lattice3d.github.io/) <br> [Code](https://github.com/Zeqiang-Lai/LATTICE) |
-| <img src="assets/img/UniLat3D.png" width="300"> | UniLat3D: Geometry-Appearance Unified Latents for Single-Stage 3D Generation | arXiv 2025 | [Paper](https://arxiv.org/pdf/2509.25079) <br> [Project](https://unilat3d.github.io/) <br> [Code](https://github.com/UniLat3D/UniLat3D) |
-| <img src="assets/img/HierOctFusion.jpg" width="300"> | HierOctFusion: Multi-scale Octree-based 3D Shape Generation via Part-Whole-Hierarchy Message Passing | arXiv 2024 | [Paper](https://arxiv.org/pdf/2508.11106) |
-| <img src="assets/img/Ultra3D.jpg" width="300"> | Ultra3D: Efficient and High-Fidelity 3D Generation with Part Attention | arXiv 2025 | [Paper](https://arxiv.org/pdf/2507.17745.pdf) <br> [Project](https://buaacyw.github.io/ultra3d/) |
-| <img src="assets/img/Sparc3D.jpg" width="300"> | Sparc3D: Sparse Representation and Construction for High-Resolution 3D Shapes Modeling | arXiv 2025 | [Paper](https://arxiv.org/pdf/2505.14521) |
+| <img src="assets/img/LATTICE.jpg" width="300"> | LATTICE: Democratize High-Fidelity 3D Generation at Scale | CVPR 2026 | [Paper](https://arxiv.org/pdf/2512.03052) <br> [Project](https://lattice3d.github.io/) |
+| <img src="assets/img/LoG3D.jpg" alt="Reconstructions of a robot, motorcycle and flower with close-ups of fine geometry" width="300"> | LoG3D: Ultra-High-Resolution 3D Shape Modeling via Local-to-Global Partitioning | CVPR 2026 | [Paper](https://arxiv.org/pdf/2511.10040) |
+| <img src="assets/img/HierOctFusion.jpg" width="300"> | HierOctFusion: Multi-scale Octree-based 3D Shape Generation via Part-Whole-Hierarchy Message Passing | arXiv 2025 | [Paper](https://arxiv.org/pdf/2508.11106) |
+| <img src="assets/img/Direct3DS2.jpg" alt="A pastel scene of generated sculptures, vehicles and buildings" width="300"> | Direct3D-S2: Gigascale 3D Generation Made Easy with Spatial Sparse Attention | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2505.17412) <br> [Project](https://www.neural4d.com/research/direct3d-s2) <br> [Code](https://github.com/DreamTechAI/Direct3D-S2) |
+| <img src="assets/img/Sparc3D.jpg" width="300"> | Sparc3D: Sparse Representation and Construction for High-Resolution 3D Shapes Modeling | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2505.14521) <br> [Project](https://lizhihao6.github.io/Sparc3D/) <br> [Code](https://github.com/lizhihao6/Sparc3D) |
 | <img src="assets/img/OctGPT.jpg" width="300"> | OctGPT: Octree-based Multiscale Autoregressive Models for 3D Shape Generation | SIGGRAPH 2025 | [Paper](https://arxiv.org/pdf/2504.09975) <br> [Code](https://github.com/octree-nn/octgpt) |
-| <img src="assets/img/TripoSF.jpg" width="300"> | SparseFlex: High-Resolution and Arbitrary-Topology 3D Shape Modeling (TripoSF) | arXiv 2025 | [Paper](https://arxiv.org/pdf/2503.21732) <br> [Code](https://github.com/VAST-AI-Research/TripoSF) |
-| <img src="assets/img/TRELLIS.jpg" width="300"> | TRELLIS: Structured 3D Latents for Scalable and Versatile 3D Generation | CVPR 2025 | [Paper](https://arxiv.org/pdf/2412.01506) <br> [Code](https://github.com/microsoft/TRELLIS) |
-| <img src="assets/img/SplatSDF.jpg" width="300"> | SplatSDF: Boosting Neural Implicit SDF via Gaussian Splatting Fusion | arXiv 2024 | [Paper](https://arxiv.org/pdf/2411.15468) |
+| <img src="assets/img/TripoSF.jpg" width="300"> | SparseFlex: High-Resolution and Arbitrary-Topology 3D Shape Modeling (TripoSF) | ICCV 2025 | [Paper](https://arxiv.org/pdf/2503.21732) <br> [Code](https://github.com/VAST-AI-Research/TripoSF) <br> [Project](https://xianglonghe.github.io/TripoSF/) |
+| <img src="assets/img/Dora.jpg" alt="A turtle and the surface normals of its generated shape" width="300"> | Dora: Sampling and Benchmarking for 3D Shape Variational Auto-Encoders | CVPR 2025 | [Paper](https://arxiv.org/pdf/2412.17808) <br> [Project](https://aruichen.github.io/Dora/) <br> [Code](https://github.com/Seed3D/Dora) |
+| <img src="assets/img/SplatSDF.jpg" width="300"> | SplatSDF: Boosting SDF-NeRF via Architecture-Level Fusion with Gaussian Splats | ICRA 2026 | [Paper](https://arxiv.org/pdf/2411.15468) |
 | <img src="assets/img/LaGeM.jpg" width="300"> | LaGeM: A Large Geometry Model for 3D Representation Learning and Diffusion | ICLR 2025 | [Paper](https://arxiv.org/abs/2410.01295) <br> [Code](https://github.com/1zb/LaGeM) <br> [Project](https://1zb.github.io/LaGeM/) |
 | <img src="assets/img/OctFusion.jpg" width="300"> | OctFusion: Octree-based Diffusion Models for 3D Shape Generation | SGP 2025 | [Paper](https://arxiv.org/pdf/2408.14732) <br> [Code](https://github.com/octree-nn/octfusion) |
-| <img src="assets/img/MeshFormer.jpg" width="300"> | MeshFormer: High-Quality Mesh Generation with 3D-Guided Reconstruction Model | arXiv 2024 | [Paper](https://arxiv.org/pdf/2408.10198) |
-| <img src="assets/img/SurroundSDF.jpg" width="300"> | SurroundSDF: Implicit 3D Scene Understanding Based on Signed Distance Field | CVPR 2024 | [Paper](https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_SurroundSDF_Implicit_3D_Scene_Understanding_Based_on_Signed_Distance_Field_CVPR_2024_paper.pdf) |
-| <img src="assets/img/CraftsMan.jpg" width="300"> | CraftsMan: High-fidelity Mesh Generation with 3D Native Generation and Interactive Geometry Refiner | arXiv 2024 | [Paper](https://arxiv.org/pdf/2405.14979) <br> [Code](https://github.com/wyysf-98/CraftsMan3D) |
-| <img src="assets/img/GSDF.jpg" width="300"> | GSDF: 3DGS Meets SDF for Improved Neural Rendering and Reconstruction | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2403.16964) |
-| <img src="assets/img/HSDF.jpg" width="300"> | HSDF: Hybrid Sign and Distance Field for Neural Representation of Surfaces With Arbitrary Topologies | IEEE 2024 | [Paper](https://ieeexplore.ieee.org/document/10636762/) |
+| <img src="assets/img/MeshFormer.jpg" width="300"> | MeshFormer: High-Quality Mesh Generation with 3D-Guided Reconstruction Model | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2408.10198) <br> [Project](https://meshformer3d.github.io/) |
+| <img src="assets/img/HSDF.jpg" width="300"> | HSDF: Hybrid Sign and Distance Field for Neural Representation of Surfaces With Arbitrary Topologies | IEEE TVCG 2025 | [Paper](https://ieeexplore.ieee.org/document/10636762/) |
+| <img src="assets/img/CLAY.jpg" alt="A sculpture of interlocking forms under blue and amber lighting" width="300"> | CLAY: A Controllable Large-scale Generative Model for Creating High-quality 3D Assets | SIGGRAPH 2024 | [Paper](https://arxiv.org/pdf/2406.13897) <br> [Project](https://sites.google.com/view/clay-3dlm) |
+| <img src="assets/img/CraftsMan.jpg" width="300"> | CraftsMan3D: High-fidelity Mesh Generation with 3D Native Diffusion and Interactive Geometry Refiner | CVPR 2025 | [Paper](https://arxiv.org/pdf/2405.14979) <br> [Code](https://github.com/HKUST-SAIL/CraftsMan3D) <br> [Project](https://craftsman3d.github.io/) |
+| <img src="assets/img/GSDF.jpg" width="300"> | GSDF: 3DGS Meets SDF for Improved Rendering and Reconstruction | NeurIPS 2024 | [Paper](https://arxiv.org/pdf/2403.16964) |
+| <img src="assets/img/SurroundSDF.jpg" width="300"> | SurroundSDF: Implicit 3D Scene Understanding Based on Signed Distance Field | CVPR 2024 | [Paper](https://arxiv.org/pdf/2403.14366) <br> [Code](https://github.com/xiaomi-mlab/SurroundSDF) <br> [Project](https://xiaomi-mlab.github.io/surroundsdf.github.io/) |
 | <img src="assets/img/GEM3D.jpg" width="300"> | GEM3D: GEnerative Medial Abstractions for 3D Shape Synthesis | SIGGRAPH 2024 | [Paper](https://arxiv.org/abs/2402.16994) <br> [Code](https://github.com/lodurality/GEM3D_paper_code) <br> [Project](https://lodurality.github.io/GEM3D/) |
-| <img src="assets/img/Mosaic-SDF.jpg" width="300"> | Mosaic-SDF for 3D Generative Models | arXiv 2024 | [Paper](https://arxiv.org/pdf/2312.09222) |
-| <img src="assets/img/XCube.jpg" width="300"> | XCube: Large-Scale 3D Generative Modeling using Sparse Voxel Hierarchies | CVPR 2024 | [Paper](https://arxiv.org/pdf/2312.03806) <br> [Code](https://github.com/nv-tlabs/XCube) |
-| <img src="assets/img/CSG-Neural-SDF.jpg" width="300"> | Constructive Solid Geometry on Neural Signed Distance Fields | ACM SIGGRAPH Asia 2023 | [Paper](https://dl.acm.org/doi/fullHtml/10.1145/3610548.3618170) <br> [Project](https://zoemarschner.com/research/csg_on_neural_sdfs.html) |
-| <img src="assets/img/DiffusionSDF.jpg" width="300"> | Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions | ICCV 2023 | [Paper](https://light.princeton.edu/publication/diffusion-sdf/) <br> [Project](https://light.princeton.edu/publication/diffusion-sdf/) |
-| <img src="assets/img/SDFusion.jpg" width="300"> | SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation | CVPR 2023 | [Paper](https://yccyenchicheng.github.io/SDFusion/) <br> [Code](https://github.com/yccyenchicheng/SDFusion) |
+| <img src="assets/img/Mosaic-SDF.jpg" width="300"> | Mosaic-SDF for 3D Generative Models | CVPR 2024 | [Paper](https://arxiv.org/pdf/2312.09222) <br> [Project](https://lioryariv.github.io/msdf/) |
+| <img src="assets/img/CSG-Neural-SDF.jpg" width="300"> | Constructive Solid Geometry on Neural Signed Distance Fields | ACM SIGGRAPH Asia 2023 | [Paper](https://zoemarschner.com/papers/csg_on_neural_sdfs.pdf) <br> [Project](https://zoemarschner.com/research/csg_on_neural_sdfs.html) |
+| <img src="assets/img/One-2-3-45++.jpg" width="300"> | One-2-3-45++: Fast Single Image to 3D Objects with Consistent Multi-View Generation and 3D Diffusion | CVPR 2024 | [Paper](https://arxiv.org/pdf/2311.07885.pdf) <br> [Project](https://sudo-ai-3d.github.io/One2345plus_page/) |
+| <img src="assets/img/FlexiCubes.jpg" alt="A motorcycle shown with texture and with its extracted geometry" width="300"> | Flexible Isosurface Extraction for Gradient-Based Mesh Optimization | SIGGRAPH 2023 | [Paper](https://arxiv.org/pdf/2308.05371) <br> [Project](https://research.nvidia.com/labs/toronto-ai/flexicubes/) <br> [Code](https://github.com/nv-tlabs/FlexiCubes) |
+| <img src="assets/img/Michelangelo.jpg" alt="A toy pig with a normal map and shaded geometry generated from its image" width="300"> | Michelangelo: Conditional 3D Shape Generation based on Shape-Image-Text Aligned Latent Representation | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2306.17115) <br> [Project](https://neuralcarver.github.io/michelangelo/) <br> [Code](https://github.com/NeuralCarver/Michelangelo) |
+| <img src="assets/img/One-2-3-45.jpg" width="300"> | One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2306.16928) <br> [Code](https://github.com/One-2-3-45/One-2-3-45) <br> [Project](https://one-2-3-45.github.io/) |
 | <img src="assets/img/LocallyAttentionalSDF.jpg" width="300"> | Locally Attentional SDF Diffusion for Controllable 3D Shape Generation | ACM TOG 2023 | [Paper](https://arxiv.org/pdf/2305.04461) |
 | <img src="assets/img/MeshDiffusion.jpg" width="300"> | MeshDiffusion: Score-based Generative 3D Mesh Modeling | ICLR 2023 | [Paper](https://arxiv.org/pdf/2303.08133) <br> [Code](https://github.com/lzzcd001/MeshDiffusion) |
+| <img src="assets/img/neural_wavelet.jpg" width="300"> | Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation | SIGGRAPH Asia 2022 | [Paper](https://arxiv.org/abs/2302.00190) <br> [Code](https://github.com/edward1997104/Wavelet-Generation) |
 | <img src="assets/img/3DShape2VecSet.jpg" width="300"> | 3DShape2VecSet: A 3D Shape Representation for Neural Fields and Generative Diffusion Models | ACM TOG 2023 | [Paper](https://arxiv.org/pdf/2301.11445) <br> [Code](https://github.com/1zb/3DShape2VecSet) |
-| <img src="assets/img/SDF-Diffusion.jpg" width="300"> | SDF-Diffusion: Text-to-Shape via Voxelized Diffusion | CVPR 2023 | [Paper](https://arxiv.org/pdf/2212.03293) |
-| <img src="assets/img/neural_wavelet.jpg" width="300"> | Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation | SIGGRAPH Asia 2022 <br> ACM TOG | [Paper](https://arxiv.org/abs/2302.00190) <br> [Code](https://github.com/edward1997104/Wavelet-Generation) |
+| <img src="assets/img/SDFusion.jpg" width="300"> | SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation | CVPR 2023 | [Paper](https://arxiv.org/pdf/2212.04493) <br> [Code](https://github.com/yccyenchicheng/SDFusion) <br> [Project](https://yccyenchicheng.github.io/SDFusion/) |
+| <img src="assets/img/SDF-Diffusion.jpg" width="300"> | Diffusion-SDF: Text-to-Shape via Voxelized Diffusion | CVPR 2023 | [Paper](https://arxiv.org/pdf/2212.03293) <br> [Project](https://ttlmh.github.io/DiffusionSDF/) <br> [Code](https://github.com/ttlmh/Diffusion-SDF) |
+| <img src="assets/img/DiffusionSDF.jpg" width="300"> | Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions | ICCV 2023 | [Paper](https://arxiv.org/pdf/2211.13757) <br> [Project](https://light.princeton.edu/publication/diffusion-sdf/) <br> [Code](https://github.com/princeton-computational-imaging/Diffusion-SDF) |
+| <img src="assets/img/GET3D.jpg" width="300"> | GET3D: A Generative Model of High Quality 3D Textured Shapes Learned from Images | NeurIPS 2022 | [Paper](https://arxiv.org/pdf/2209.11163) <br> [Code](https://github.com/nv-tlabs/GET3D) <br> [Project](https://research.nvidia.com/labs/toronto-ai/GET3D/) |
 | <img src="assets/img/SDF-StyleGAN.jpg" width="300"> | SDF-StyleGAN: Implicit SDF-Based StyleGAN for 3D Shape Generation | SGP 2022 | [Paper](https://arxiv.org/pdf/2206.12055) <br> [Code](https://github.com/Zhengxinyang/SDF-StyleGAN) |
 | <img src="assets/img/3DILG.jpg" width="300"> | 3DILG: Irregular Latent Grids for 3D Generative Modeling | NeurIPS 2022 | [Paper](https://arxiv.org/abs/2205.13914) <br> [Code](https://github.com/1zb/3DILG) <br> [Project](https://1zb.github.io/3DILG/) |
-| <img src="assets/img/AutoSDF.jpg" width="300"> | AutoSDF: Shape Priors for 3D Completion, Reconstruction and Generation | CVPR 2022 | [Paper](https://arxiv.org/pdf/2203.09516) |
+| <img src="assets/img/AutoSDF.jpg" width="300"> | AutoSDF: Shape Priors for 3D Completion, Reconstruction and Generation | CVPR 2022 | [Paper](https://arxiv.org/pdf/2203.09516) <br> [Code](https://github.com/yccyenchicheng/AutoSDF) <br> [Project](https://yccyenchicheng.github.io/AutoSDF/) |
+| <img src="assets/img/DMTet.jpg" alt="Blocky animal shapes and their detailed reconstructed surfaces" width="300"> | Deep Marching Tetrahedra: a Hybrid Representation for High-Resolution 3D Shape Synthesis | NeurIPS 2021 | [Paper](https://arxiv.org/pdf/2111.04276) <br> [Project](https://research.nvidia.com/labs/toronto-ai/DMTet/) <br> [Code](https://github.com/NVIDIAGameWorks/kaolin/blob/master/examples/tutorial/dmtet_tutorial.ipynb) |
+| <img src="assets/img/NeuralMarchingCubes.jpg" width="300"> | Neural Marching Cubes | SIGGRAPH Asia 2021 | [Paper](https://arxiv.org/pdf/2106.11272) <br> [Code](https://github.com/czq142857/NMC) |
 | <img src="assets/img/NeuS.jpg" width="300"> | NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction | NeurIPS 2021 | [Paper](https://arxiv.org/pdf/2106.10689) <br> [Code](https://github.com/Totoro97/NeuS) |
-| <img src="assets/img/NDF.jpg" width="300"> | Neural Unsigned Distance Fields for Implicit Function Learning | NeurIPS 2020 |  [Paper](https://arxiv.org/pdf/2010.13938) |
+| <img src="assets/img/NDF.jpg" width="300"> | Neural Unsigned Distance Fields for Implicit Function Learning | NeurIPS 2020 | [Paper](https://arxiv.org/pdf/2010.13938) |
 | <img src="assets/img/SIREN.jpg" width="300"> | SIREN: Implicit Neural Representations with Periodic Activation Functions | NeurIPS 2020 | [Paper](https://arxiv.org/pdf/2006.09661) <br> [Code](https://github.com/vsitzmann/siren) |
 | <img src="assets/img/ConvOccNets.jpg" width="300"> | Convolutional Occupancy Networks | ECCV 2020 | [Paper](https://arxiv.org/pdf/2003.04618) <br> [Code](https://github.com/autonomousvision/convolutional_occupancy_networks) |
+| <img src="assets/img/PQNET.jpg" width="300"> | PQ-NET: A Generative Part Seq2Seq Network for 3D Shapes | CVPR 2020 | [Paper](https://arxiv.org/pdf/1911.10949.pdf) <br> [Code](https://github.com/ChrisWu1997/PQ-NET) |
 | <img src="assets/img/DeepSDF.jpg" width="300"> | DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation | CVPR 2019 | [Paper](https://arxiv.org/pdf/1901.05103) <br> [Code](https://github.com/facebookresearch/DeepSDF) |
+| <img src="assets/img/OccupancyNetworks.jpg" alt="Airplanes, sofas and chairs sampled from an occupancy network" width="300"> | Occupancy Networks: Learning 3D Reconstruction in Function Space | CVPR 2019 | [Paper](https://arxiv.org/pdf/1812.03828) <br> [Code](https://github.com/autonomousvision/occupancy_networks) |
 | <img src="assets/img/IM-Net.jpg" width="300"> | IM-Net: Learning Implicit Fields for Generative Shape Modeling | CVPR 2019 | [Paper](https://arxiv.org/abs/1812.02822) <br> [Code](https://github.com/czq142857/implicit-decoder) |
 
+<a id="voxel"></a>
+
+## Voxel Representations
+
+| Preview | Title | Publication | Links |
+|:---:|:---|:---:|:---:|
+| <img src="assets/img/TopoFT.jpg" alt="A generated armillary sphere and a close-up of the bands at their intersection" width="300"> | Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation | arXiv 2026 | [Paper](https://arxiv.org/pdf/2612.36843) <br> [Project](https://xiazheng-wdf.github.io/TopoFT/) <br> [Code](https://github.com/XiaZheng-wdf/TopoFT) |
+| <img src="assets/img/SDForcer.jpg" alt="Detailed O-Voxel reconstructions of a cathedral, a ship and other objects" width="300"> | SDForcer: Cell-Local Surface-Distance Forcing for O-Voxel Shape Autoencoding | arXiv 2026 | [Paper](https://arxiv.org/pdf/2612.12775) <br> [Project](https://voxoul.github.io/projects/sdforcer/) <br> [Code](https://github.com/Voxoul/SDForcer) |
+| <img src="assets/img/OctGrow.jpg" alt="A robot and a chess knight generated at different density thresholds" width="300"> | OctGrow: Efficient 3D Generation via Sparse Octree Growth | arXiv 2026 | [Paper](https://arxiv.org/pdf/2612.12698) |
+| <img src="assets/img/BLIP3D.jpg" alt="Colorful textured 3D assets including a mushroom house and a lighthouse" width="300"> | BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation | arXiv 2026 | [Paper](https://arxiv.org/pdf/2612.04855) <br> [Code](https://github.com/SalesforceAIResearch/BLIP-3D) |
+| <img src="assets/img/SuperFine3D.jpg" alt="Two reconstructions of a figure holding a dragon, using one or two input views" width="300"> | SuperFine3D: Efficient Global-Local Recursive Refinement for Extremely Detailed 3D Geometry Generation | arXiv 2026 | [Paper](https://arxiv.org/pdf/2611.29630) <br> [Project](https://lihhan.github.io/SuperFine3D-page/) <br> [Code](https://github.com/Lihhan/SuperFine3D) |
+| <img src="assets/img/Filigree3D.jpg" alt="Fine details on a generated pagoda, carved columns and sculpted figures" width="300"> | FILIGREE3D: Scaling Sparse Latent Flow Matching for Ultra-High-Resolution Image-to-3D Generation | arXiv 2026 | [Paper](https://arxiv.org/pdf/2609.34900) |
+| <img src="assets/img/DVD.jpg" alt="An antique printing machine shown in the input image and as a generated asset" width="300"> | DVD: Discrete Voxel Diffusion for 3D Generation and Editing | arXiv 2026 | [Paper](https://arxiv.org/pdf/2605.07971) <br> [Code](https://github.com/TeCai/DVD) |
+| <img src="assets/img/FaithC.jpg" alt="Voxel reconstructions of statues with magnified fine features and internal structures" width="300"> | Faithful Contouring: Near-Lossless 3D Voxel Representation Free from Iso-surface | CVPR 2026 | [Paper](https://arxiv.org/pdf/2511.04029) <br> [Code](https://github.com/Luo-Yihao/FaithC) |
+| <img src="assets/img/UniLat3D.png" width="300"> | UniLat3D: Geometry-Appearance Unified Latents for Single-Stage 3D Generation | CVPR 2026 | [Paper](https://arxiv.org/pdf/2509.25079) <br> [Project](https://unilat3d.github.io/) <br> [Code](https://github.com/UniLat3D/UniLat3D) |
+| <img src="assets/img/Ultra3D.jpg" width="300"> | Ultra3D: Efficient and High-Fidelity 3D Generation with Part Attention | ECCV 2026 | [Paper](https://arxiv.org/pdf/2507.17745.pdf) <br> [Project](https://buaacyw.github.io/ultra3d/) |
+| <img src="assets/img/TRELLIS.jpg" width="300"> | TRELLIS: Structured 3D Latents for Scalable and Versatile 3D Generation | CVPR 2025 | [Paper](https://arxiv.org/pdf/2412.01506) <br> [Code](https://github.com/microsoft/TRELLIS) <br> [Project](https://microsoft.github.io/TRELLIS/) |
+| <img src="assets/img/XCube.jpg" width="300"> | XCube: Large-Scale 3D Generative Modeling using Sparse Voxel Hierarchies | CVPR 2024 | [Paper](https://arxiv.org/pdf/2312.03806) <br> [Code](https://github.com/nv-tlabs/XCube) |
+| <img src="assets/img/VoxMol.jpg" width="300"> | 3D molecule generation by denoising voxel grids | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2306.07473.pdf) |
+| <img src="assets/img/OctreeTransformer.jpg" width="300"> | Octree Transformer: Autoregressive 3D Shape Generation on Hierarchically Structured Sequences | CVPRW 2023 | [Paper](https://arxiv.org/pdf/2111.12480.pdf) |
+| <img src="assets/img/GenerativeCellularAutomata.jpg" width="300"> | Learning to Generate 3D Shapes with Generative Cellular Automata | ICLR 2021 | [Paper](https://arxiv.org/pdf/2103.04130) |
+| <img src="assets/img/GenerativeVoxelNet.jpg" width="300"> | Generative VoxelNet: Learning Energy-Based Models for 3D Shape Synthesis and Analysis | TPAMI 2020 | [Paper](https://arxiv.org/pdf/2012.13522) |
+| <img src="assets/img/GeneralizedAutoencoder.jpg" width="300"> | Generalized Autoencoder for Volumetric Shape Generation | CVPRW 2020 | [Paper](https://openaccess.thecvf.com/content_CVPRW_2020/papers/w17/Guan_Generalized_Autoencoder_for_Volumetric_Shape_Generation_CVPRW_2020_paper.pdf) <br> [Code](https://github.com/IsaacGuan/3D-GAE) <br> [DOI](https://doi.org/10.1109/CVPRW50498.2020.00142) |
+| <img src="assets/img/SAGNet.jpg" width="300"> | SAGNet: Structure-aware Generative Network for 3D-Shape Modeling | SIGGRAPH 2019 | [Paper](https://dilincv.github.io/papers/SAGNet_sig2019.pdf) <br> [Code](https://github.com/zhijieW94/SAGNet) <br> [Project](https://vcc.tech/research/2019/SAGnet/) |
+| <img src="assets/img/PAGNet.jpg" width="300"> | Learning Part Generation and Assembly for Structure-Aware Shape Synthesis | AAAI 2020 | [Paper](https://arxiv.org/pdf/1906.06693) |
+| <img src="assets/img/3DGAN.jpg" width="300"> | Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling | NeurIPS 2016 | [Paper](https://arxiv.org/pdf/1610.07584.pdf) <br> [Code](https://github.com/zck119/3dgan-release) <br> [Project](https://3dgan.csail.mit.edu/) |
+| <img src="assets/img/GenerativeDiscriminativeVoxel.jpg" width="300"> | Generative and Discriminative Voxel Modeling with Convolutional Neural Networks | arXiv 2016 | [Paper](https://arxiv.org/pdf/1608.04236.pdf) <br> [Code](https://github.com/ajbrock/Generative-and-Discriminative-Voxel-Modeling) |
 
 ## Point Cloud
 
@@ -165,22 +206,17 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/RGB2Point.jpg" width="300"> | RGB2Point: 3D Point Cloud Generation from Single RGB Images | arXiv 2024 | [Paper](https://arxiv.org/pdf/2407.14979.pdf) |
 | <img src="assets/img/FastDiT-3D.jpg" width="300"> | Fast Training of Diffusion Transformer with Extreme Masking for 3D Point Clouds Generation | ECCV 2024 | [Paper](https://arxiv.org/pdf/2312.07231.pdf) |
 | <img src="assets/img/ContextAware-PCGen.jpg" width="300"> | Context-Aware Indoor Point Cloud Object Generation through User Instructions | ACM Multimedia 2024 | [Paper](https://arxiv.org/pdf/2311.16501.pdf) |
-| <img src="assets/img/GenerativeCellularAutomata.jpg" width="300"> | Learning to Generate 3D Shapes with Generative Cellular Automata | ICLR 2021 | [Paper](https://arxiv.org/pdf/2103.04130) |
 | <img src="assets/img/PointVoxelDiffusion.jpg" width="300"> | 3D Shape Generation and Completion through Point-Voxel Diffusion | ICCV 2021 | [Paper](https://arxiv.org/pdf/2104.03670.pdf) <br> [Code](https://github.com/alexzhou907/PVD) |
-
 
 ## NeRF
 
 | Preview | Title | Publication | Links |
 |:---:|:---|:---:|:---:|
-| <img src="assets/img/One-2-3-45++.jpg" width="300"> | One-2-3-45++: Fast Single Image to 3D Objects with Consistent Multi-View Generation and 3D Diffusion | CVPR 2024 | [Paper](https://arxiv.org/pdf/2311.07885.pdf) <br> [Project](https://sudo-ai-3d.github.io/One2345plus_page/) |
 | <img src="assets/img/ProlificDreamer.jpg" width="300"> | ProlificDreamer: High-Fidelity and Diverse Text-to-3D Generation with Variational Score Distillation | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2305.16213.pdf) <br> [Code](https://github.com/thu-ml/prolificdreamer) <br> [Project](https://ml.cs.tsinghua.edu.cn/prolificdreamer/) |
-| <img src="assets/img/One-2-3-45.jpg" width="300"> | One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2306.16928) <br> [Code](https://github.com/One-2-3-45/One-2-3-45) <br> [Project](https://one-2-3-45.github.io/) |
 | <img src="assets/img/Zero123.jpg" width="300"> | Zero-1-to-3: Zero-shot One Image to 3D Object | ICCV 2023 | [Paper](https://arxiv.org/pdf/2303.11328.pdf) <br> [Code](https://github.com/cvlab-columbia/zero123) <br> [Project](https://zero123.cs.columbia.edu/) |
 | <img src="assets/img/Magic3D.jpg" width="300"> | Magic3D: High-Resolution Text-to-3D Content Creation | CVPR 2023 | [Paper](https://arxiv.org/pdf/2211.10440.pdf) <br> [Project](https://research.nvidia.com/labs/dir/magic3d/) |
 | <img src="assets/img/DreamFusion.jpg" width="300"> | DreamFusion: Text-to-3D using 2D Diffusion | arXiv 2022 | [Paper](https://arxiv.org/pdf/2209.14988.pdf) <br> [Project](https://dreamfusion3d.github.io/) |
 | <img src="assets/img/EG3D.jpg" width="300"> | Efficient Geometry-aware 3D Generative Adversarial Networks | CVPR 2022 | [Paper](https://arxiv.org/pdf/2112.07945.pdf) <br> [Code](https://github.com/NVlabs/eg3d) <br> [Project](https://nvlabs.github.io/eg3d/) |
-
 ## 3D Gaussian Splatting
 
 | Preview | Title | Publication | Links |
@@ -208,7 +244,6 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/ASurvey.jpg" width="300"> | A Survey on 3D Gaussian Splatting | arXiv 2024 | [Paper](https://arxiv.org/pdf/2401.03890) |
 | <img src="assets/img/SuGaR.jpg" width="300"> | SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering | CVPR 2024 | [Paper](https://github.com/Anttwo/SuGaR) <br> [Code](https://github.com/Anttwo/SuGaR) |
 
-
 ## CAD
 
 | Preview | Title | Publication | Links |
@@ -216,7 +251,7 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/ReCAD_RL.jpg" width="300"> | ReCAD: Reinforcement Learning Enhanced Parametric CAD Model Generation with Vision-Language Models | arXiv 2025 | [Paper](https://arxiv.org/pdf/2512.06328) |
 | <img src="assets/img/BrepGPT.jpg" width="300"> | BrepGPT: Autoregressive B-rep Generation with Voronoi Half-Patch | SIGGRAPH Asia 2025 | [Paper](https://arxiv.org/abs/2511.22171) <br> [Code](https://github.com/BunnySoCrazy/BrepGPT) |
 | <img src="assets/img/AutoBrep.jpg" width="300"> | AutoBrep: Autoregressive B-Rep Generation with Unified Topology and Geometry | SIGGRAPH Asia 2025 | [Paper](https://arxiv.org/abs/2512.03018) <br> [Code](https://github.com/AutodeskAILab/AutoBrep) |
-| <img src="assets/img/GeoCAD.jpg" width="300"> | GeoCAD: Local Geometry-Controllable CAD Generation | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2506.10337) <br> [Code](https://github.com/Zhanwei-Z/GeoCAD) |
+| <img src="assets/img/GeoCAD.jpg" width="300"> | GeoCAD: Local Geometry-Controllable CAD Generation | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2506.10337) <br> [Code](https://github.com/Zhanwei-Z/GeoCAD) |
 | <img src="assets/img/CAD-Coder.jpg" width="300"> | CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward | arXiv 2025 | [Paper](https://arxiv.org/pdf/2505.19713) |
 | <img src="assets/img/Stitch-A-Shape.jpg" width="300"> | Stitch-A-Shape: Bottom-up Learning for B-Rep Generation | SIGGRAPH 2025 | [Paper](https://dl.acm.org/doi/pdf/10.1145/3721238.3730661) |
 | <img src="assets/img/BrepDiff.jpg" width="300"> | BrepDiff: Single-stage B-rep Diffusion Model | SIGGRAPH 2025 | [Paper](https://dl.acm.org/doi/pdf/10.1145/3721238.3730698) <br> [Project](https://brepdiff.github.io/) |
@@ -251,30 +286,15 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/StructureNet.jpg" width="400"> | StructureNet: Hierarchical Graph Networks for 3D Shape Generation | Siggraph Asia 2019 | [Paper](https://arxiv.org/pdf/1908.00575) <br> [Code](https://github.com/daerduoCarey/structurenet) <br> [Project](https://cs.stanford.edu/~kaichun/structurenet/) |
 | <img src="assets/img/AtlasNet.jpg" width="400"> | AtlasNet: A Papier-Mâché Approach to Learning 3D Surface Generation | CVPR 2018 | [Paper](https://arxiv.org/pdf/1802.05384) <br> [Code](https://github.com/ThibaultGROUEIX/AtlasNet) <br> [Project](https://imagine.enpc.fr/~groueixt/atlasnet/) |
 
-
-## Voxel
-
-| Preview | Title | Publication | Links |
-|:---:|:---|:---:|:---:|
-| <img src="assets/img/VoxMol.jpg" width="300"> | 3D molecule generation by denoising voxel grids | NeurIPS 2023 | [Paper](https://arxiv.org/pdf/2306.07473.pdf) |
-| <img src="assets/img/AutoSDF.jpg" width="300"> | AutoSDF: Shape Priors for 3D Completion, Reconstruction and Generation | CVPR 2022 | [Paper](https://arxiv.org/pdf/2203.09516.pdf) <br> [Code](https://github.com/yccyenchicheng/AutoSDF) <br> [Project](https://yccyenchicheng.github.io/AutoSDF/) |
-| <img src="assets/img/OctreeTransformer.jpg" width="300"> | Octree Transformer: Autoregressive 3D Shape Generation on Hierarchically Structured Sequences | arXiv 2021 | [Paper](https://arxiv.org/pdf/2111.12480.pdf) |
-| <img src="assets/img/GenerativeVoxelNet.jpg" width="300"> | Generative VoxelNet: Learning Energy-Based Models for 3D Shape Synthesis and Analysis | TPAMI 2020 | [Paper](http://www.stat.ucla.edu/~jxie/3DDescriptorNet/3DDescriptorNet_file/doc/3DDescriptorNet.pdf) <br> [Code](https://github.com/jianwen-xie/3DDescriptorNet) <br> [Project](http://www.stat.ucla.edu/~jxie/3DDescriptorNet/3DDescriptorNet.html) |
-| <img src="assets/img/PartAssembly.jpg" width="300"> | Learning Part Generation and Assembly for Structure-Aware Shape Synthesis | AAAI 2020 | [Paper](https://arxiv.org/pdf/1906.06693.pdf) |
-| <img src="assets/img/PQNET.jpg" width="300"> | PQ-NET: A Generative Part Seq2Seq Network for 3D Shapes | CVPR 2020 | [Paper](https://arxiv.org/pdf/1911.10949.pdf) <br> [Code](https://github.com/ChrisWu1997/PQ-NET) |
-| <img src="assets/img/GeneralizedAutoencoder.jpg" width="300"> | Generalized Autoencoder for Volumetric Shape Generation | CVPRW 2020 | [Paper](https://openaccess.thecvf.com/content_CVPRW_2020/papers/w17/Guan_Generalized_Autoencoder_for_Volumetric_Shape_Generation_CVPRW_2020_paper.pdf) <br> [Code](https://github.com/IsaacGuan/3D-GAE) |
-| <img src="assets/img/SAGNet.jpg" width="300"> | SAGNet: Structure-aware Generative Network for 3D-Shape Modeling | SIGGRAPH 2019 | [Paper](https://dilincv.github.io/papers/SAGNet_sig2019.pdf) <br> [Code](https://github.com/zhijieW94/SAGNet) <br> [Project](https://vcc.tech/research/2019/SAGnet/) |
-| <img src="assets/img/GenerativeDiscriminativeVoxel.jpg" width="300"> | Generative and Discriminative Voxel Modeling with Convolutional Neural Networks | arXiv 2016 | [Paper](https://arxiv.org/pdf/1608.04236.pdf) <br> [Code](https://github.com/ajbrock/Generative-and-Discriminative-Voxel-Modeling) |
-| <img src="assets/img/3DGAN.jpg" width="300"> | Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling | NeurIPS 2016 | [Paper](https://arxiv.org/pdf/1610.07584.pdf) <br> [Code](https://github.com/zck119/3dgan-release) <br> [Project](http://3dgan.csail.mit.edu/) |
-
-
 ## Part-based 3D
 
 | Preview | Title | Publication | Links |
 |:---:|:---|:---:|:---:|
+| <img src="assets/img/AssetFormer.jpg" width="300"> | AssetFormer: Modular 3D Assets Generation with Autoregressive Transformer | ICLR 2026 | [Paper](https://arxiv.org/pdf/2602.12100) <br> [Code](https://github.com/Advocate99/AssetFormer) |
 | <img src="assets/img/PartNeXt.jpg" width="300"> | PartNeXt: A Next-Generation Dataset for Fine-Grained and Hierarchical 3D Part Understanding | arXiv 2025 | [Paper](https://arxiv.org/pdf/2510.20155) |
 | <img src="assets/img/FullPart.jpg" width="300"> | FullPart: Generating each 3D Part at Full Resolution | arXiv 2025 | [Paper](https://arxiv.org/pdf/2510.26140) |
 | <img src="assets/img/PartSAM.jpg" width="300"> | PartSAM: A Scalable Promptable Part Segmentation Model Trained on Native 3D Data | arXiv 2025 | [Paper](https://arxiv.org/pdf/2509.21965) |
+| <img src="assets/img/MeshCoder.jpg" width="300"> | MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2508.14879) <br> [Project](https://daibingquan.github.io/MeshCoder/) <br> [Code](https://github.com/InternRobotics/MeshCoder) |
 | <img src="assets/img/BANG.jpg" width="300"> | BANG: Dividing 3D Assets via Generative Exploded Dynamics | arXiv 2025 | [Paper](https://arxiv.org/pdf/2507.21493) |
 | <img src="assets/img/AutoPartGen.jpg" width="300"> | AutoPartGen: Autoregressive 3D Part Generation and Discovery | NeurIPS 2025 | [Paper](https://arxiv.org/pdf/2507.13346) |
 | <img src="assets/img/CoPart.jpg" width="300"> | From One to More: Contextual Part Latents for 3D Generation | ICCV 2025 | [Paper](https://arxiv.org/pdf/2507.08772) <br> [Project](https://hkdsc.github.io/project/copart/) |
@@ -309,7 +329,6 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/SPAGHETTI.jpg" width="300"> | SPAGHETTI: Editing Implicit Shapes Through Part Aware Generation | ACM TOG 2022 | [Paper](https://arxiv.org/pdf/2201.13168) <br> [Code](https://github.com/amirhertz/spaghetti) <br> [Project](https://amirhertz.github.io/spaghetti/) |
 | <img src="assets/img/BAE-NET.jpg" width="300"> | BAE-NET: Branched Autoencoder for Shape Co-Segmentation | ICCV 2019 | [Paper](https://openaccess.thecvf.com/content_ICCV_2019/papers/Chen_BAE-NET_Branched_Autoencoder_for_Shape_Co-Segmentation_ICCV_2019_paper.pdf) <br> [Code](https://github.com/czq142857/BAE-NET) |
 
-
 ## 3D Editing
 
 | Preview | Title | Publication | Links |
@@ -327,7 +346,6 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/GaussianEditor.jpg" width="300"> | GaussianEditor: Editing 3D Gaussians Delicately with Text Instructions | CVPR 2024 | [Paper](https://arxiv.org/pdf/2311.16037) <br> [Project](https://gaussianeditor.github.io/) |
 | <img src="assets/img/InstructNeRF2NeRF.jpg" width="300"> | Instruct-NeRF2NeRF: Editing 3D Scenes with Instructions | ICCV 2023 | [Paper](https://arxiv.org/pdf/2303.12789) <br> [Project](https://instruct-nerf2nerf.github.io/) <br> [Code](https://github.com/ayaanzhaque/instruct-nerf2nerf) |
 
-
 ## Automatic Rigging
 
 | Preview | Title | Publication | Links |
@@ -343,7 +361,6 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 | <img src="assets/img/AnimSkelVolNet.jpg" width="300"> | Predicting Animation Skeletons for 3D Articulated Models via Volumetric Nets | 3DV 2019 | [Paper](https://arxiv.org/pdf/1908.08506) <br> [Project](https://people.cs.umass.edu/~zhanxu/projects/AnimSkelVolNet/) <br> [Code](https://github.com/zhan-xu/AnimSkelVolNet) |
 | <img src="assets/img/Pinocchio.jpg" width="300"> | Automatic Rigging and Animation of 3D Characters | SIGGRAPH 2007 | [Paper](https://people.csail.mit.edu/ibaran/papers/2007-SIGGRAPH-Pinocchio.pdf) <br> [Project](https://people.csail.mit.edu/ibaran/autorig/) <br> [Code](https://github.com/elrond79/Pinocchio) |
 
-
 ## Others (Not yet classified)
 |                                   Preview                                  | Title                                                                                                | Publication |                   Links                   |
 | :------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------- | :---------: | :---------------------------------------: |
@@ -356,9 +373,7 @@ Selected industry research papers and technical reports on 3D assets and worlds,
 |      <img src="assets/img/AnObjectIsWorth64x64Pixels.jpg" width="300">     | An Object is Worth 64×64 Pixels: Generating 3D Object via Image Diffusion                            |  Arxiv 2024 | [Paper](https://arxiv.org/pdf/2408.03178) |
 |                 <img src="assets/img/XRay.jpg" width="300">                | X-Ray: A Sequential 3D Representation for Generation                                                 |  Arxiv 2024 | [Paper](https://arxiv.org/pdf/2404.14329) |
 | <img src="assets/img/MeshCNN.jpg" width="300"> | MeshCNN: A Network with an Edge | SIGGRAPH 2019 | [Paper](https://arxiv.org/pdf/1809.05910) <br> [Code](https://github.com/ranahanocka/MeshCNN) |
-| <img src="assets/img/NeuralMarchingCubes.jpg" width="300"> | Neural Marching Cubes | SIGGRAPH Asia 2021 | [Paper](https://arxiv.org/pdf/2106.11272)  <br> [Code](https://github.com/czq142857/NMC) |
 | <img src="assets/img/APAP.jpg" width="300"> | As-Plausible-As-Possible: Plausibility-Aware Mesh Deformation Using 2D Diffusion Priors | CVPR 2024 | <br> [Project](https://visualai.kaist.ac.kr/) |
-| <img src="assets/img/GET3D.jpg" width="300"> | GET3D: A Generative Model of High Quality 3D Textured Shapes Learned from Images | NeurIPS 2022 | [Paper](https://research.nvidia.com/labs/toronto-ai/GET3D/) <br> [Code](https://github.com/nv-tlabs/GET3D) |
 | <img src="assets/img/SingleMeshDiffusion.jpg" width="300"> | Single Mesh Diffusion Models with Field Latents for Texture Generation | arXiv 2023 | [Paper](https://arxiv.org/pdf/2312.09250) |
 
 

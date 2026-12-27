@@ -51,9 +51,9 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 1520px;
+            max-width: 1680px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 20px clamp(20px, 5vw - 24px, 72px);
             background-color: #f5f5f5;
         }
 
@@ -113,6 +113,10 @@
             font-size: 14px;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+        }
+
+        .card img.full-figure {
+            object-fit: contain;
         }
 
         .cards-container {
@@ -342,6 +346,23 @@
             width: 100%;
         }
 
+        @media (min-width: 1280px) {
+            .cards-container {
+                --columns: 4;
+                gap: 16px;
+            }
+
+            .card img {
+                height: auto;
+                aspect-ratio: 1.8;
+            }
+
+            .card-content {
+                padding: 13px;
+                font-size: 15px;
+            }
+        }
+
         @media (max-width: 1023px) {
             .cards-container {
                 --columns: 2;
@@ -350,7 +371,7 @@
 
         @media (max-width: 768px) {
             body {
-                padding: 12px;
+                padding: 12px clamp(12px, 4vw, 20px);
             }
 
             h1 {
@@ -512,13 +533,13 @@
             <ul class="nav-menu">
                 <li><a href="#industry technical reports" class="nav-link">Industry Technical Reports</a></li>
                 <li><a href="#articulated 3d" class="nav-link">Articulated 3D</a></li>
-                <li><a href="#mesh" class="nav-link">Mesh</a></li>
-                <li><a href="#implicit shape representations (sdf and occupancy fields, etc.)" class="nav-link">Implicit Shape</a></li>
+                <li><a href="#native-meshes" class="nav-link">Native Meshes</a></li>
+                <li><a href="#implicit-fields" class="nav-link">Implicit Fields</a></li>
+                <li><a href="#voxel-representations" class="nav-link">Voxel Representations</a></li>
                 <li><a href="#point cloud" class="nav-link">Point Cloud</a></li>
                 <li><a href="#nerf" class="nav-link">NeRF</a></li>
                 <li><a href="#3d gaussian splatting" class="nav-link">3D Gaussian Splatting</a></li>
                 <li><a href="#cad" class="nav-link">CAD</a></li>
-                <li><a href="#voxel" class="nav-link">Voxel</a></li>
                 <li><a href="#part-based 3d" class="nav-link">Part-based</a></li>
                 <li><a href="#3d editing" class="nav-link">3D Editing</a></li>
                 <li><a href="#automatic rigging" class="nav-link">Automatic Rigging</a></li>
@@ -1130,10 +1151,52 @@
         </div>
     </div>
 
-    <!-- Mesh Section -->
-    <div id="mesh" class="section">
-        <h2 class="section-title">Mesh</h2>
+    <!-- Native Meshes Section -->
+    <div id="native-meshes" class="section">
+        <span id="mesh"></span>
+        <h2 class="section-title">Native Meshes</h2>
         <div class="cards-container">
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/BVHMesh.webp">
+                    <img class="full-figure" src="assets/img/BVHMesh.jpg" alt="Pastel wireframe meshes surrounding a robot with visible face connectivity" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">BVHMesh: Face-First Mesh Generation on a Bounding Volume Hierarchy</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.33031">Paper</a> <a href="https://github.com/sig-pku/BvhMesh">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Kiln.webp">
+                    <img src="assets/img/Kiln.jpg" alt="A dragon mesh with blue and orange wings and wireframe details" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Kiln: Asynchronous Flow for Artist Mesh Generation, Editing, and Refinement</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2611.37349">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TaoFlowForge.webp">
+                    <img src="assets/img/TaoFlowForge.jpg" alt="Wireframe models of furniture, props and figures" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">TaoFlowForge: Progressive Native Mesh Generation via Cascaded Flow Matching</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2609.37139">Paper</a> <a href="https://alibaba.github.io/Taobao3D/blog/taoflowforge/">Blog</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <picture>
@@ -1184,7 +1247,7 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Mesh BDF: Barycentric Dominance Field for 3D Native Mesh Generation</div>
-                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-info">NeurIPS 2026</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2606.31777">Paper</a> <a href="https://gaochao-s.github.io/pages/MeshBDF/">Project</a> <a href="https://github.com/gaochao-s/MeshBDF">Code</a>
                     </div>
@@ -1198,7 +1261,7 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">PolyFlow: Continuous Topology Embedding Flow Matching for Artist-style Mesh Generation</div>
-                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-info">SIGGRAPH Asia 2026</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2606.30673">Paper</a>
                     </div>
@@ -1235,18 +1298,31 @@
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/AssetFormer.webp">
-                    <img src="assets/img/AssetFormer.jpg" alt="AssetFormer: Modular 3D Assets Generation with Autoregressive Transformer" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/QuadGPT.webp">
+                    <img src="assets/img/QuadGPT.jpg" alt="QuadGPT: Native Quadrilateral Mesh Generation with Autoregressive Models" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">AssetFormer: Modular 3D Assets Generation with Autoregressive Transformer</div>
+                    <div class="card-title">QuadGPT: Native Quadrilateral Mesh Generation with Autoregressive Models</div>
                     <div class="card-info">ICLR 2026</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2602.12100">Paper</a>
+                        <a href="https://arxiv.org/pdf/2509.21420">Paper</a>
                     </div>
                 </div>
             </div>
 
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/ARMesh.webp">
+                    <img src="assets/img/ARMesh.jpg" alt="ARMesh: Autoregressive Mesh Generation via Next-Level-of-Detail Prediction" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">ARMesh: Autoregressive Mesh Generation via Next-Level-of-Detail Prediction</div>
+                    <div class="card-info">NeurIPS 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2509.20824">Paper</a> <a href="https://jblei.site/proj/armesh">Project</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <picture>
@@ -1255,9 +1331,79 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">MeshMosaic: Scaling Artist Mesh Generation via Local-to-Global Assembly</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-info">CVPR 2026</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2509.19995">Paper</a> <a href="https://xrvitd.github.io/MeshMosaic/index.html">Project</a> <a href="https://github.com/Xrvitd/MeshMosaic">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FastMesh.webp">
+                    <img src="assets/img/FastMesh.jpg" alt="FastMesh: Efficient Artistic Mesh Generation via Component Decoupling" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">FastMesh: Efficient Artistic Mesh Generation via Component Decoupling</div>
+                    <div class="card-info">3DV 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2508.19188">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/VertexRegen.webp">
+                    <img src="assets/img/VertexRegen.jpg" alt="VertexRegen: Mesh Generation with Continuous Level of Detail" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">VertexRegen: Mesh Generation with Continuous Level of Detail</div>
+                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2508.09062">Paper</a> <a href="https://vertexregen.github.io/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshSilksong.webp">
+                    <img src="assets/img/MeshSilksong.jpg" alt="Topology-Preserved Auto-regressive Mesh Generation in the Manner of Weaving Silk" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Topology-Preserved Auto-regressive Mesh Generation in the Manner of Weaving Silk</div>
+                    <div class="card-info">ICLR 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2507.02477">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshRFT.webp">
+                    <img src="assets/img/MeshRFT.jpg" alt="Mesh-RFT: Enhancing Mesh Generation via Fine-grained Reinforcement Fine-Tuning" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Mesh-RFT: Enhancing Mesh Generation via Fine-grained Reinforcement Fine-Tuning</div>
+                    <div class="card-info">NeurIPS 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2505.16761">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FreeMesh.webp">
+                    <img src="assets/img/FreeMesh.jpg" alt="FreeMesh: Boosting Mesh Generation with Coordinates Merging" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">FreeMesh: Boosting Mesh Generation with Coordinates Merging</div>
+                    <div class="card-info">ICML 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2505.13573">Paper</a>
                     </div>
                 </div>
             </div>
@@ -1278,132 +1424,6 @@
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/QuadGPT.webp">
-                    <img src="assets/img/QuadGPT.jpg" alt="QuadGPT: Native Quadrilateral Mesh Generation with Autoregressive Models" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">QuadGPT: Native Quadrilateral Mesh Generation with Autoregressive Models</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2509.21420">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/ARMesh.webp">
-                    <img src="assets/img/ARMesh.jpg" alt="ARMesh: Autoregressive Mesh Generation via Next-Level-of-Detail Prediction" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">ARMesh: Autoregressive Mesh Generation via Next-Level-of-Detail Prediction</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2509.20824">Paper</a> <a href="https://jblei.site/proj/armesh">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/MeshCoder.webp">
-                    <img src="assets/img/MeshCoder.jpg" alt="MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2508.14879">Paper</a> <a href="https://daibingquan.github.io/MeshCoder/">Project</a> <a href="https://github.com/InternRobotics/MeshCoder">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/VertexRegen.webp">
-                    <img src="assets/img/VertexRegen.jpg" alt="VertexRegen: Mesh Generation with Continuous Level of Detail" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">VertexRegen: Mesh Generation with Continuous Level of Detail</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2508.09062">Paper</a> <a href="https://vertexregen.github.io/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/FastMesh.webp">
-                    <img src="assets/img/FastMesh.jpg" alt="FastMesh: Efficient Artistic Mesh Generation via Component Decoupling" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">FastMesh: Efficient Artistic Mesh Generation via Component Decoupling</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2508.19188">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/LLaMAMesh.webp">
-                    <img src="assets/img/LLaMAMesh.jpg" alt="LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models</div>
-                    <div class="card-info">arXiv 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2411.09595">Paper</a> <a href="https://github.com/nv-tlabs/LLaMA-Mesh">Code</a> <a href="https://huggingface.co/spaces/Zhengyi/LLaMA-Mesh">Demo</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/FreeMesh.webp">
-                    <img src="assets/img/FreeMesh.jpg" alt="FreeMesh: Boosting Mesh Generation with Coordinates Merging" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">FreeMesh: Boosting Mesh Generation with Coordinates Merging</div>
-                    <div class="card-info">ICML 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2505.13573">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/MeshRFT.webp">
-                    <img src="assets/img/MeshRFT.jpg" alt="Mesh-RFT: Enhancing Mesh Generation via Fine-grained Reinforcement Fine-Tuning" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Mesh-RFT: Enhancing Mesh Generation via Fine-grained Reinforcement Fine-Tuning</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2505.16761">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/ScalingMesh.webp">
-                    <img src="assets/img/ScalingMesh.jpg" alt="Scaling mesh generation via compressive tokenization" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Scaling mesh generation via compressive tokenization</div>
-                    <div class="card-info">CVPR 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2411.07025">Paper</a> <a href="https://whaohan.github.io/bpt/">Project</a> <a href="https://github.com/tencent-hunyuan/bpt">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
                     <source type="image/webp" srcset="assets/img/iFlame.webp">
                     <img src="assets/img/iFlame.jpg" alt="iFlame: Interleaving Full and Linear Attention for Efficient Mesh Generation" loading="lazy" decoding="async">
                 </picture>
@@ -1415,35 +1435,7 @@
                     </div>
                 </div>
             </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/MeshSilksong.webp">
-                    <img src="assets/img/MeshSilksong.jpg" alt="Mesh Silksong: Auto-Regressive Mesh Generation as Weaving Silk" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Mesh Silksong: Auto-Regressive Mesh Generation as Weaving Silk</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2507.02477">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/MeshPad.webp">
-                    <img src="assets/img/MeshPad.jpg" alt="MeshPad: Interactive Sketch-Conditioned Artist-Designed Mesh Generation and Editing" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">MeshPad: Interactive Sketch-Conditioned Artist-Designed Mesh Generation and Editing</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2503.01425">Paper</a> <a href="https://derkleineli.github.io/meshpad/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/DeepMesh.webp">
@@ -1457,21 +1449,35 @@
                     </div>
                 </div>
             </div>
-        
+
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/EdgeRunner.webp">
-                    <img src="assets/img/EdgeRunner.jpg" alt="EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/TreeMeshGPT.webp">
+                    <img src="assets/img/TreeMeshGPT.jpg" alt="TreeMeshGPT: Artistic Mesh Generation with Autoregressive Tree Sequencing" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation</div>
-                    <div class="card-info">ICLR 2025</div>
+                    <div class="card-title">TreeMeshGPT: Artistic Mesh Generation with Autoregressive Tree Sequencing</div>
+                    <div class="card-info">CVPR 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2409.18114">Paper</a> <a href="https://github.com/NVlabs/EdgeRunner">Code</a>
+                        <a href="https://arxiv.org/pdf/2503.11629">Paper</a>
                     </div>
                 </div>
             </div>
-        
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshPad.webp">
+                    <img src="assets/img/MeshPad.jpg" alt="MeshPad: Interactive Sketch-Conditioned Artist-Reminiscent Mesh Generation and Editing" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MeshPad: Interactive Sketch-Conditioned Artist-Reminiscent Mesh Generation and Editing</div>
+                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2503.01425">Paper</a> <a href="https://derkleineli.github.io/meshpad/">Project</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/MeshArt.webp">
@@ -1485,21 +1491,7 @@
                     </div>
                 </div>
             </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/TreeMeshGPT.webp">
-                    <img src="assets/img/TreeMeshGPT.jpg" alt="TreeMeshGPT: Topology-Aware Mesh Generation with Tree-Structured Graph Priors" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">TreeMeshGPT: Topology-Aware Mesh Generation with Tree-Structured Graph Priors</div>
-                    <div class="card-info">CVPR 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2503.11629">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/Meshtron.webp">
@@ -1513,35 +1505,35 @@
                     </div>
                 </div>
             </div>
-        
+
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/MeshAnythingV2.webp">
-                    <img src="assets/img/MeshAnythingV2.jpg" alt="MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/LLaMAMesh.webp">
+                    <img src="assets/img/LLaMAMesh.jpg" alt="LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization</div>
-                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-title">LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models</div>
+                    <div class="card-info">arXiv 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2408.02555">Paper</a> <a href="https://buaacyw.github.io/meshanything-v2/">Project</a> <a href="https://github.com/buaacyw/MeshAnything">Code</a>
+                        <a href="https://arxiv.org/pdf/2411.09595">Paper</a> <a href="https://github.com/nv-tlabs/LLaMA-Mesh">Code</a> <a href="https://huggingface.co/spaces/Zhengyi/LLaMA-Mesh">Demo</a>
                     </div>
                 </div>
             </div>
-        
+
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/MeshXL.webp">
-                    <img src="assets/img/MeshXL.jpg" alt="MeshXL: Neural Coordinate Field for Generative 3D Foundation Models" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/ScalingMesh.webp">
+                    <img src="assets/img/ScalingMesh.jpg" alt="Scaling Mesh Generation via Compressive Tokenization" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">MeshXL: Neural Coordinate Field for Generative 3D Foundation Models</div>
-                    <div class="card-info">NeurIPS 2024</div>
+                    <div class="card-title">Scaling Mesh Generation via Compressive Tokenization</div>
+                    <div class="card-info">CVPR 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2405.20853">Paper</a> <a href="https://github.com/OpenMeshLab/MeshXL">Code</a>
+                        <a href="https://arxiv.org/pdf/2411.07025">Paper</a> <a href="https://whaohan.github.io/bpt/">Project</a> <a href="https://github.com/tencent-hunyuan/bpt">Code</a>
                     </div>
                 </div>
             </div>
-        
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/SpaceMesh.webp">
@@ -1555,21 +1547,35 @@
                     </div>
                 </div>
             </div>
-        
+
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/PivotMesh.webp">
-                    <img src="assets/img/PivotMesh.jpg" alt="PivotMesh: Generic 3D Mesh Generation via Pivot Vertices Guidance" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/EdgeRunner.webp">
+                    <img src="assets/img/EdgeRunner.jpg" alt="EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">PivotMesh: Generic 3D Mesh Generation via Pivot Vertices Guidance</div>
+                    <div class="card-title">EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation</div>
                     <div class="card-info">ICLR 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2405.16890">Paper</a> <a href="https://whaohan.github.io/pivotmesh/">Project</a> <a href="https://github.com/whaohan/pivotmesh">Code</a>
+                        <a href="https://arxiv.org/pdf/2409.18114">Paper</a> <a href="https://github.com/NVlabs/EdgeRunner">Code</a>
                     </div>
                 </div>
             </div>
-        
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshAnythingV2.webp">
+                    <img src="assets/img/MeshAnythingV2.jpg" alt="MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization</div>
+                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2408.02555">Paper</a> <a href="https://buaacyw.github.io/meshanything-v2/">Project</a> <a href="https://github.com/buaacyw/MeshAnything">Code</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/MeshAnything.webp">
@@ -1583,21 +1589,35 @@
                     </div>
                 </div>
             </div>
-        
+
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/MeshGPT.webp">
-                    <img src="assets/img/MeshGPT.jpg" alt="MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/MeshXL.webp">
+                    <img src="assets/img/MeshXL.jpg" alt="MeshXL: Neural Coordinate Field for Generative 3D Foundation Models" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers</div>
-                    <div class="card-info">CVPR 2024</div>
+                    <div class="card-title">MeshXL: Neural Coordinate Field for Generative 3D Foundation Models</div>
+                    <div class="card-info">NeurIPS 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2311.15475">Paper</a> <a href="https://github.com/lucidrains/meshgpt-pytorch">Code</a>
+                        <a href="https://arxiv.org/pdf/2405.20853">Paper</a> <a href="https://github.com/OpenMeshLab/MeshXL">Code</a>
                     </div>
                 </div>
             </div>
-        
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/PivotMesh.webp">
+                    <img src="assets/img/PivotMesh.jpg" alt="PivotMesh: Generic 3D Mesh Generation via Pivot Vertices Guidance" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">PivotMesh: Generic 3D Mesh Generation via Pivot Vertices Guidance</div>
+                    <div class="card-info">ICLR 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2405.16890">Paper</a> <a href="https://whaohan.github.io/pivotmesh/">Project</a> <a href="https://github.com/whaohan/pivotmesh">Code</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/PolyDiff.webp">
@@ -1611,7 +1631,21 @@
                     </div>
                 </div>
             </div>
-        
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshGPT.webp">
+                    <img src="assets/img/MeshGPT.jpg" alt="MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers</div>
+                    <div class="card-info">CVPR 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2311.15475">Paper</a> <a href="https://github.com/lucidrains/meshgpt-pytorch">Code</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/PolyGen.webp">
@@ -1625,23 +1659,65 @@
                     </div>
                 </div>
             </div>
-        
         </div>
     </div>
-    
-    <!-- Implicit Shape Representations (SDF and Occupancy Fields, etc.) Section -->
-    <div id="implicit shape representations (sdf and occupancy fields, etc.)" class="section">
-        <h2 class="section-title">Implicit Shape Representations (SDF and Occupancy Fields, etc.)</h2>
+
+    <!-- Implicit Fields Section -->
+    <div id="implicit-fields" class="section">
+        <span id="implicit shape representations (sdf and occupancy fields, etc.)"></span>
+        <span id="implicit-shape-representations-sdf-and-occupancy-fields-etc"></span>
+        <h2 class="section-title">Implicit Fields</h2>
         <div class="cards-container">
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Direct3DV3.webp">
+                    <img src="assets/img/Direct3DV3.jpg" alt="Detailed untextured models of figures, a house and a car in an outdoor scene" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Direct3D-V3: Latent-Free Diffusion Transformers in the Native Voxel Domain</div>
+                    <div class="card-info">SIGGRAPH Asia 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2611.26511">Paper</a> <a href="https://dreamtechai.github.io/Direct3D-V3/">Project</a> <a href="https://github.com/DreamTechAI/Direct3D-V3">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SILSA.webp">
+                    <img src="assets/img/SILSA.jpg" alt="Generated mechanical figures with close-ups of thin structures" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation</div>
+                    <div class="card-info">NeurIPS 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2610.02201">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MSVSVAE.webp">
+                    <img src="assets/img/MSVSVAE.jpg" alt="Reconstructed winged statues and armored figures with fine surface detail" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MSVS-VAE: Multi-Scale Anchored VecSet for High-Fidelity 3D Reconstruction</div>
+                    <div class="card-info">ECCV 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2607.24436">Paper</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/ActionMesh.webp">
-                    <img src="assets/img/ActionMesh.jpg" alt="ActionMesh: Animated 3D Mesh Generation with Temporal 3D Diffusion" loading="lazy" decoding="async">
+                    <img class="full-figure" src="assets/img/ActionMesh.jpg" alt="ActionMesh: Animated 3D Mesh Generation with Temporal 3D Diffusion" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">ActionMesh: Animated 3D Mesh Generation with Temporal 3D Diffusion</div>
-                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-info">CVPR 2026</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2601.16148">Paper</a> <a href="https://remysabathier.github.io/actionmesh/">Project</a> <a href="https://github.com/facebookresearch/actionmesh">Code</a>
                     </div>
@@ -1669,23 +1745,23 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">LATTICE: Democratize High-Fidelity 3D Generation at Scale</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-info">CVPR 2026</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2512.03052">Paper</a> <a href="https://lattice3d.github.io/">Project</a> <a href="https://github.com/Zeqiang-Lai/LATTICE">Code</a>
+                        <a href="https://arxiv.org/pdf/2512.03052">Paper</a> <a href="https://lattice3d.github.io/">Project</a>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/UniLat3D.webp">
-                    <img src="assets/img/UniLat3D.png" alt="UniLat3D: Geometry-Appearance Unified Latents for Single-Stage 3D Generation" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/LoG3D.webp">
+                    <img class="full-figure" src="assets/img/LoG3D.jpg" alt="Reconstructions of a robot, motorcycle and flower with close-ups of fine geometry" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">UniLat3D: Geometry-Appearance Unified Latents for Single-Stage 3D Generation</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-title">LoG3D: Ultra-High-Resolution 3D Shape Modeling via Local-to-Global Partitioning</div>
+                    <div class="card-info">CVPR 2026</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2509.25079">Paper</a> <a href="https://unilat3d.github.io/">Project</a> <a href="https://github.com/UniLat3D/UniLat3D">Code</a>
+                        <a href="https://arxiv.org/pdf/2511.10040">Paper</a>
                     </div>
                 </div>
             </div>
@@ -1697,7 +1773,7 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">HierOctFusion: Multi-scale Octree-based 3D Shape Generation via Part-Whole-Hierarchy Message Passing</div>
-                    <div class="card-info">arXiv 2024</div>
+                    <div class="card-info">arXiv 2025</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2508.11106">Paper</a>
                     </div>
@@ -1706,14 +1782,14 @@
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/Ultra3D.webp">
-                    <img src="assets/img/Ultra3D.jpg" alt="Ultra3D: Efficient and High-Fidelity 3D Generation with Part Attention" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/Direct3DS2.webp">
+                    <img src="assets/img/Direct3DS2.jpg" alt="A pastel scene of generated sculptures, vehicles and buildings" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">Ultra3D: Efficient and High-Fidelity 3D Generation with Part Attention</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-title">Direct3D-S2: Gigascale 3D Generation Made Easy with Spatial Sparse Attention</div>
+                    <div class="card-info">NeurIPS 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2507.17745.pdf">Paper</a> <a href="https://buaacyw.github.io/ultra3d/">Project</a>
+                        <a href="https://arxiv.org/pdf/2505.17412">Paper</a> <a href="https://www.neural4d.com/research/direct3d-s2">Project</a> <a href="https://github.com/DreamTechAI/Direct3D-S2">Code</a>
                     </div>
                 </div>
             </div>
@@ -1725,9 +1801,9 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Sparc3D: Sparse Representation and Construction for High-Resolution 3D Shapes Modeling</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-info">NeurIPS 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2505.14521">Paper</a>
+                        <a href="https://arxiv.org/pdf/2505.14521">Paper</a> <a href="https://lizhihao6.github.io/Sparc3D/">Project</a> <a href="https://github.com/lizhihao6/Sparc3D">Code</a>
                     </div>
                 </div>
             </div>
@@ -1753,23 +1829,23 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">SparseFlex: High-Resolution and Arbitrary-Topology 3D Shape Modeling (TripoSF)</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-info">ICCV 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2503.21732">Paper</a> <a href="https://github.com/VAST-AI-Research/TripoSF">Code</a>
+                        <a href="https://arxiv.org/pdf/2503.21732">Paper</a> <a href="https://github.com/VAST-AI-Research/TripoSF">Code</a> <a href="https://xianglonghe.github.io/TripoSF/">Project</a>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/TRELLIS.webp">
-                    <img src="assets/img/TRELLIS.jpg" alt="TRELLIS: Structured 3D Latents for Scalable and Versatile 3D Generation" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/Dora.webp">
+                    <img class="full-figure" src="assets/img/Dora.jpg" alt="A turtle and the surface normals of its generated shape" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">TRELLIS: Structured 3D Latents for Scalable and Versatile 3D Generation</div>
+                    <div class="card-title">Dora: Sampling and Benchmarking for 3D Shape Variational Auto-Encoders</div>
                     <div class="card-info">CVPR 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2412.01506">Paper</a> <a href="https://github.com/microsoft/TRELLIS">Code</a>
+                        <a href="https://arxiv.org/pdf/2412.17808">Paper</a> <a href="https://aruichen.github.io/Dora/">Project</a> <a href="https://github.com/Seed3D/Dora">Code</a>
                     </div>
                 </div>
             </div>
@@ -1777,11 +1853,11 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/SplatSDF.webp">
-                    <img src="assets/img/SplatSDF.jpg" alt="SplatSDF: Boosting Neural Implicit SDF via Gaussian Splatting Fusion" loading="lazy" decoding="async">
+                    <img src="assets/img/SplatSDF.jpg" alt="SplatSDF: Boosting SDF-NeRF via Architecture-Level Fusion with Gaussian Splats" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">SplatSDF: Boosting Neural Implicit SDF via Gaussian Splatting Fusion</div>
-                    <div class="card-info">arXiv 2024</div>
+                    <div class="card-title">SplatSDF: Boosting SDF-NeRF via Architecture-Level Fusion with Gaussian Splats</div>
+                    <div class="card-info">ICRA 2026</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2411.15468">Paper</a>
                     </div>
@@ -1823,9 +1899,65 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">MeshFormer: High-Quality Mesh Generation with 3D-Guided Reconstruction Model</div>
-                    <div class="card-info">arXiv 2024</div>
+                    <div class="card-info">NeurIPS 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2408.10198">Paper</a>
+                        <a href="https://arxiv.org/pdf/2408.10198">Paper</a> <a href="https://meshformer3d.github.io/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HSDF.webp">
+                    <img src="assets/img/HSDF.jpg" alt="HSDF: Hybrid Sign and Distance Field for Neural Representation of Surfaces With Arbitrary Topologies" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">HSDF: Hybrid Sign and Distance Field for Neural Representation of Surfaces With Arbitrary Topologies</div>
+                    <div class="card-info">IEEE TVCG 2025</div>
+                    <div class="card-links">
+                        <a href="https://ieeexplore.ieee.org/document/10636762/">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CLAY.webp">
+                    <img src="assets/img/CLAY.jpg" alt="A sculpture of interlocking forms under blue and amber lighting" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CLAY: A Controllable Large-scale Generative Model for Creating High-quality 3D Assets</div>
+                    <div class="card-info">SIGGRAPH 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2406.13897">Paper</a> <a href="https://sites.google.com/view/clay-3dlm">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CraftsMan.webp">
+                    <img src="assets/img/CraftsMan.jpg" alt="CraftsMan3D: High-fidelity Mesh Generation with 3D Native Diffusion and Interactive Geometry Refiner" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CraftsMan3D: High-fidelity Mesh Generation with 3D Native Diffusion and Interactive Geometry Refiner</div>
+                    <div class="card-info">CVPR 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2405.14979">Paper</a> <a href="https://github.com/HKUST-SAIL/CraftsMan3D">Code</a> <a href="https://craftsman3d.github.io/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GSDF.webp">
+                    <img src="assets/img/GSDF.jpg" alt="GSDF: 3DGS Meets SDF for Improved Rendering and Reconstruction" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">GSDF: 3DGS Meets SDF for Improved Rendering and Reconstruction</div>
+                    <div class="card-info">NeurIPS 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2403.16964">Paper</a>
                     </div>
                 </div>
             </div>
@@ -1839,49 +1971,7 @@
                     <div class="card-title">SurroundSDF: Implicit 3D Scene Understanding Based on Signed Distance Field</div>
                     <div class="card-info">CVPR 2024</div>
                     <div class="card-links">
-                        <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_SurroundSDF_Implicit_3D_Scene_Understanding_Based_on_Signed_Distance_Field_CVPR_2024_paper.pdf">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/CraftsMan.webp">
-                    <img src="assets/img/CraftsMan.jpg" alt="CraftsMan: High-fidelity Mesh Generation with 3D Native Generation and Interactive Geometry Refiner" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">CraftsMan: High-fidelity Mesh Generation with 3D Native Generation and Interactive Geometry Refiner</div>
-                    <div class="card-info">arXiv 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2405.14979">Paper</a> <a href="https://github.com/wyysf-98/CraftsMan3D">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GSDF.webp">
-                    <img src="assets/img/GSDF.jpg" alt="GSDF: 3DGS Meets SDF for Improved Neural Rendering and Reconstruction" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">GSDF: 3DGS Meets SDF for Improved Neural Rendering and Reconstruction</div>
-                    <div class="card-info">NeurIPS 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2403.16964">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/HSDF.webp">
-                    <img src="assets/img/HSDF.jpg" alt="HSDF: Hybrid Sign and Distance Field for Neural Representation of Surfaces With Arbitrary Topologies" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">HSDF: Hybrid Sign and Distance Field for Neural Representation of Surfaces With Arbitrary Topologies</div>
-                    <div class="card-info">IEEE 2024</div>
-                    <div class="card-links">
-                        <a href="https://ieeexplore.ieee.org/document/10636762/">Paper</a>
+                        <a href="https://arxiv.org/pdf/2403.14366">Paper</a> <a href="https://github.com/xiaomi-mlab/SurroundSDF">Code</a> <a href="https://xiaomi-mlab.github.io/surroundsdf.github.io/">Project</a>
                     </div>
                 </div>
             </div>
@@ -1907,23 +1997,9 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Mosaic-SDF for 3D Generative Models</div>
-                    <div class="card-info">arXiv 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2312.09222">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/XCube.webp">
-                    <img src="assets/img/XCube.jpg" alt="XCube: Large-Scale 3D Generative Modeling using Sparse Voxel Hierarchies" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">XCube: Large-Scale 3D Generative Modeling using Sparse Voxel Hierarchies</div>
                     <div class="card-info">CVPR 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2312.03806">Paper</a> <a href="https://github.com/nv-tlabs/XCube">Code</a>
+                        <a href="https://arxiv.org/pdf/2312.09222">Paper</a> <a href="https://lioryariv.github.io/msdf/">Project</a>
                     </div>
                 </div>
             </div>
@@ -1937,35 +2013,63 @@
                     <div class="card-title">Constructive Solid Geometry on Neural Signed Distance Fields</div>
                     <div class="card-info">ACM SIGGRAPH Asia 2023</div>
                     <div class="card-links">
-                        <a href="https://dl.acm.org/doi/fullHtml/10.1145/3610548.3618170">Paper</a> <a href="https://zoemarschner.com/research/csg_on_neural_sdfs.html">Project</a>
+                        <a href="https://zoemarschner.com/papers/csg_on_neural_sdfs.pdf">Paper</a> <a href="https://zoemarschner.com/research/csg_on_neural_sdfs.html">Project</a>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/DiffusionSDF.webp">
-                    <img src="assets/img/DiffusionSDF.jpg" alt="Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/One-2-3-45++.webp">
+                    <img src="assets/img/One-2-3-45++.jpg" alt="One-2-3-45++: Fast Single Image to 3D Objects with Consistent Multi-View Generation and 3D Diffusion" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions</div>
-                    <div class="card-info">ICCV 2023</div>
+                    <div class="card-title">One-2-3-45++: Fast Single Image to 3D Objects with Consistent Multi-View Generation and 3D Diffusion</div>
+                    <div class="card-info">CVPR 2024</div>
                     <div class="card-links">
-                        <a href="https://light.princeton.edu/publication/diffusion-sdf/">Paper</a> <a href="https://light.princeton.edu/publication/diffusion-sdf/">Project</a>
+                        <a href="https://arxiv.org/pdf/2311.07885.pdf">Paper</a> <a href="https://sudo-ai-3d.github.io/One2345plus_page/">Project</a>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/SDFusion.webp">
-                    <img src="assets/img/SDFusion.jpg" alt="SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/FlexiCubes.webp">
+                    <img class="full-figure" src="assets/img/FlexiCubes.jpg" alt="A motorcycle shown with texture and with its extracted geometry" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation</div>
-                    <div class="card-info">CVPR 2023</div>
+                    <div class="card-title">Flexible Isosurface Extraction for Gradient-Based Mesh Optimization</div>
+                    <div class="card-info">SIGGRAPH 2023</div>
                     <div class="card-links">
-                        <a href="https://yccyenchicheng.github.io/SDFusion/">Paper</a> <a href="https://github.com/yccyenchicheng/SDFusion">Code</a>
+                        <a href="https://arxiv.org/pdf/2308.05371">Paper</a> <a href="https://research.nvidia.com/labs/toronto-ai/flexicubes/">Project</a> <a href="https://github.com/nv-tlabs/FlexiCubes">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Michelangelo.webp">
+                    <img class="full-figure" src="assets/img/Michelangelo.jpg" alt="A toy pig with a normal map and shaded geometry generated from its image" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Michelangelo: Conditional 3D Shape Generation based on Shape-Image-Text Aligned Latent Representation</div>
+                    <div class="card-info">NeurIPS 2023</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2306.17115">Paper</a> <a href="https://neuralcarver.github.io/michelangelo/">Project</a> <a href="https://github.com/NeuralCarver/Michelangelo">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/One-2-3-45.webp">
+                    <img src="assets/img/One-2-3-45.jpg" alt="One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization</div>
+                    <div class="card-info">NeurIPS 2023</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2306.16928">Paper</a> <a href="https://github.com/One-2-3-45/One-2-3-45">Code</a> <a href="https://one-2-3-45.github.io/">Project</a>
                     </div>
                 </div>
             </div>
@@ -2000,6 +2104,20 @@
 
             <div class="card">
                 <picture>
+                    <source type="image/webp" srcset="assets/img/neural_wavelet.webp">
+                    <img src="assets/img/neural_wavelet.jpg" alt="Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation</div>
+                    <div class="card-info">SIGGRAPH Asia 2022</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2302.00190">Paper</a> <a href="https://github.com/edward1997104/Wavelet-Generation">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
                     <source type="image/webp" srcset="assets/img/3DShape2VecSet.webp">
                     <img src="assets/img/3DShape2VecSet.jpg" alt="3DShape2VecSet: A 3D Shape Representation for Neural Fields and Generative Diffusion Models" loading="lazy" decoding="async">
                 </picture>
@@ -2014,28 +2132,56 @@
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/SDF-Diffusion.webp">
-                    <img src="assets/img/SDF-Diffusion.jpg" alt="SDF-Diffusion: Text-to-Shape via Voxelized Diffusion" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/SDFusion.webp">
+                    <img src="assets/img/SDFusion.jpg" alt="SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">SDF-Diffusion: Text-to-Shape via Voxelized Diffusion</div>
+                    <div class="card-title">SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation</div>
                     <div class="card-info">CVPR 2023</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2212.03293">Paper</a>
+                        <a href="https://arxiv.org/pdf/2212.04493">Paper</a> <a href="https://github.com/yccyenchicheng/SDFusion">Code</a> <a href="https://yccyenchicheng.github.io/SDFusion/">Project</a>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/neural_wavelet.webp">
-                    <img src="assets/img/neural_wavelet.jpg" alt="Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/SDF-Diffusion.webp">
+                    <img src="assets/img/SDF-Diffusion.jpg" alt="Diffusion-SDF: Text-to-Shape via Voxelized Diffusion" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation</div>
-                    <div class="card-info">SIGGRAPH Asia 2022 <br> ACM TOG</div>
+                    <div class="card-title">Diffusion-SDF: Text-to-Shape via Voxelized Diffusion</div>
+                    <div class="card-info">CVPR 2023</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/abs/2302.00190">Paper</a> <a href="https://github.com/edward1997104/Wavelet-Generation">Code</a>
+                        <a href="https://arxiv.org/pdf/2212.03293">Paper</a> <a href="https://ttlmh.github.io/DiffusionSDF/">Project</a> <a href="https://github.com/ttlmh/Diffusion-SDF">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/DiffusionSDF.webp">
+                    <img src="assets/img/DiffusionSDF.jpg" alt="Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions</div>
+                    <div class="card-info">ICCV 2023</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2211.13757">Paper</a> <a href="https://light.princeton.edu/publication/diffusion-sdf/">Project</a> <a href="https://github.com/princeton-computational-imaging/Diffusion-SDF">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GET3D.webp">
+                    <img src="assets/img/GET3D.jpg" alt="GET3D: A Generative Model of High Quality 3D Textured Shapes Learned from Images" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">GET3D: A Generative Model of High Quality 3D Textured Shapes Learned from Images</div>
+                    <div class="card-info">NeurIPS 2022</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2209.11163">Paper</a> <a href="https://github.com/nv-tlabs/GET3D">Code</a> <a href="https://research.nvidia.com/labs/toronto-ai/GET3D/">Project</a>
                     </div>
                 </div>
             </div>
@@ -2077,7 +2223,35 @@
                     <div class="card-title">AutoSDF: Shape Priors for 3D Completion, Reconstruction and Generation</div>
                     <div class="card-info">CVPR 2022</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2203.09516">Paper</a>
+                        <a href="https://arxiv.org/pdf/2203.09516">Paper</a> <a href="https://github.com/yccyenchicheng/AutoSDF">Code</a> <a href="https://yccyenchicheng.github.io/AutoSDF/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/DMTet.webp">
+                    <img class="full-figure" src="assets/img/DMTet.jpg" alt="Blocky animal shapes and their detailed reconstructed surfaces" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Deep Marching Tetrahedra: a Hybrid Representation for High-Resolution 3D Shape Synthesis</div>
+                    <div class="card-info">NeurIPS 2021</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2111.04276">Paper</a> <a href="https://research.nvidia.com/labs/toronto-ai/DMTet/">Project</a> <a href="https://github.com/NVIDIAGameWorks/kaolin/blob/master/examples/tutorial/dmtet_tutorial.ipynb">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/NeuralMarchingCubes.webp">
+                    <img src="assets/img/NeuralMarchingCubes.jpg" alt="Neural Marching Cubes" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Neural Marching Cubes</div>
+                    <div class="card-info">SIGGRAPH Asia 2021</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2106.11272">Paper</a> <a href="https://github.com/czq142857/NMC">Code</a>
                     </div>
                 </div>
             </div>
@@ -2140,6 +2314,20 @@
 
             <div class="card">
                 <picture>
+                    <source type="image/webp" srcset="assets/img/PQNET.webp">
+                    <img src="assets/img/PQNET.jpg" alt="PQ-NET: A Generative Part Seq2Seq Network for 3D Shapes" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">PQ-NET: A Generative Part Seq2Seq Network for 3D Shapes</div>
+                    <div class="card-info">CVPR 2020</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/1911.10949.pdf">Paper</a> <a href="https://github.com/ChrisWu1997/PQ-NET">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
                     <source type="image/webp" srcset="assets/img/DeepSDF.webp">
                     <img src="assets/img/DeepSDF.jpg" alt="DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation" loading="lazy" decoding="async">
                 </picture>
@@ -2148,6 +2336,20 @@
                     <div class="card-info">CVPR 2019</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/1901.05103">Paper</a> <a href="https://github.com/facebookresearch/DeepSDF">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/OccupancyNetworks.webp">
+                    <img class="full-figure" src="assets/img/OccupancyNetworks.jpg" alt="Airplanes, sofas and chairs sampled from an occupancy network" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Occupancy Networks: Learning 3D Reconstruction in Function Space</div>
+                    <div class="card-info">CVPR 2019</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/1812.03828">Paper</a> <a href="https://github.com/autonomousvision/occupancy_networks">Code</a>
                     </div>
                 </div>
             </div>
@@ -2165,10 +2367,310 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
-    
+
+    <!-- Voxel Representations Section -->
+    <div id="voxel-representations" class="section">
+        <span id="voxel"></span>
+        <h2 class="section-title">Voxel Representations</h2>
+        <div class="cards-container">
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TopoFT.webp">
+                    <img class="full-figure" src="assets/img/TopoFT.jpg" alt="A generated armillary sphere and a close-up of the bands at their intersection" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.36843">Paper</a> <a href="https://xiazheng-wdf.github.io/TopoFT/">Project</a> <a href="https://github.com/XiaZheng-wdf/TopoFT">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SDForcer.webp">
+                    <img class="full-figure" src="assets/img/SDForcer.jpg" alt="Detailed O-Voxel reconstructions of a cathedral, a ship and other objects" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">SDForcer: Cell-Local Surface-Distance Forcing for O-Voxel Shape Autoencoding</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.12775">Paper</a> <a href="https://voxoul.github.io/projects/sdforcer/">Project</a> <a href="https://github.com/Voxoul/SDForcer">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/OctGrow.webp">
+                    <img class="full-figure" src="assets/img/OctGrow.jpg" alt="A robot and a chess knight generated at different density thresholds" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">OctGrow: Efficient 3D Generation via Sparse Octree Growth</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.12698">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/BLIP3D.webp">
+                    <img src="assets/img/BLIP3D.jpg" alt="Colorful textured 3D assets including a mushroom house and a lighthouse" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.04855">Paper</a> <a href="https://github.com/SalesforceAIResearch/BLIP-3D">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SuperFine3D.webp">
+                    <img class="full-figure" src="assets/img/SuperFine3D.jpg" alt="Two reconstructions of a figure holding a dragon, using one or two input views" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">SuperFine3D: Efficient Global-Local Recursive Refinement for Extremely Detailed 3D Geometry Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2611.29630">Paper</a> <a href="https://lihhan.github.io/SuperFine3D-page/">Project</a> <a href="https://github.com/Lihhan/SuperFine3D">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Filigree3D.webp">
+                    <img src="assets/img/Filigree3D.jpg" alt="Fine details on a generated pagoda, carved columns and sculpted figures" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">FILIGREE3D: Scaling Sparse Latent Flow Matching for Ultra-High-Resolution Image-to-3D Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2609.34900">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/DVD.webp">
+                    <img class="full-figure" src="assets/img/DVD.jpg" alt="An antique printing machine shown in the input image and as a generated asset" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">DVD: Discrete Voxel Diffusion for 3D Generation and Editing</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2605.07971">Paper</a> <a href="https://github.com/TeCai/DVD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FaithC.webp">
+                    <img class="full-figure" src="assets/img/FaithC.jpg" alt="Voxel reconstructions of statues with magnified fine features and internal structures" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Faithful Contouring: Near-Lossless 3D Voxel Representation Free from Iso-surface</div>
+                    <div class="card-info">CVPR 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2511.04029">Paper</a> <a href="https://github.com/Luo-Yihao/FaithC">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/UniLat3D.webp">
+                    <img src="assets/img/UniLat3D.png" alt="UniLat3D: Geometry-Appearance Unified Latents for Single-Stage 3D Generation" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">UniLat3D: Geometry-Appearance Unified Latents for Single-Stage 3D Generation</div>
+                    <div class="card-info">CVPR 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2509.25079">Paper</a> <a href="https://unilat3d.github.io/">Project</a> <a href="https://github.com/UniLat3D/UniLat3D">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Ultra3D.webp">
+                    <img src="assets/img/Ultra3D.jpg" alt="Ultra3D: Efficient and High-Fidelity 3D Generation with Part Attention" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Ultra3D: Efficient and High-Fidelity 3D Generation with Part Attention</div>
+                    <div class="card-info">ECCV 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2507.17745.pdf">Paper</a> <a href="https://buaacyw.github.io/ultra3d/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TRELLIS.webp">
+                    <img src="assets/img/TRELLIS.jpg" alt="TRELLIS: Structured 3D Latents for Scalable and Versatile 3D Generation" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">TRELLIS: Structured 3D Latents for Scalable and Versatile 3D Generation</div>
+                    <div class="card-info">CVPR 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2412.01506">Paper</a> <a href="https://github.com/microsoft/TRELLIS">Code</a> <a href="https://microsoft.github.io/TRELLIS/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/XCube.webp">
+                    <img src="assets/img/XCube.jpg" alt="XCube: Large-Scale 3D Generative Modeling using Sparse Voxel Hierarchies" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">XCube: Large-Scale 3D Generative Modeling using Sparse Voxel Hierarchies</div>
+                    <div class="card-info">CVPR 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2312.03806">Paper</a> <a href="https://github.com/nv-tlabs/XCube">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/VoxMol.webp">
+                    <img src="assets/img/VoxMol.jpg" alt="3D molecule generation by denoising voxel grids" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">3D molecule generation by denoising voxel grids</div>
+                    <div class="card-info">NeurIPS 2023</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2306.07473.pdf">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/OctreeTransformer.webp">
+                    <img src="assets/img/OctreeTransformer.jpg" alt="Octree Transformer: Autoregressive 3D Shape Generation on Hierarchically Structured Sequences" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Octree Transformer: Autoregressive 3D Shape Generation on Hierarchically Structured Sequences</div>
+                    <div class="card-info">CVPRW 2023</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2111.12480.pdf">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GenerativeCellularAutomata.webp">
+                    <img src="assets/img/GenerativeCellularAutomata.jpg" alt="Learning to Generate 3D Shapes with Generative Cellular Automata" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Learning to Generate 3D Shapes with Generative Cellular Automata</div>
+                    <div class="card-info">ICLR 2021</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2103.04130">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GenerativeVoxelNet.webp">
+                    <img src="assets/img/GenerativeVoxelNet.jpg" alt="Generative VoxelNet: Learning Energy-Based Models for 3D Shape Synthesis and Analysis" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Generative VoxelNet: Learning Energy-Based Models for 3D Shape Synthesis and Analysis</div>
+                    <div class="card-info">TPAMI 2020</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2012.13522">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GeneralizedAutoencoder.webp">
+                    <img src="assets/img/GeneralizedAutoencoder.jpg" alt="Generalized Autoencoder for Volumetric Shape Generation" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Generalized Autoencoder for Volumetric Shape Generation</div>
+                    <div class="card-info">CVPRW 2020</div>
+                    <div class="card-links">
+                        <a href="https://openaccess.thecvf.com/content_CVPRW_2020/papers/w17/Guan_Generalized_Autoencoder_for_Volumetric_Shape_Generation_CVPRW_2020_paper.pdf">Paper</a> <a href="https://github.com/IsaacGuan/3D-GAE">Code</a> <a href="https://doi.org/10.1109/CVPRW50498.2020.00142">DOI</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SAGNet.webp">
+                    <img src="assets/img/SAGNet.jpg" alt="SAGNet: Structure-aware Generative Network for 3D-Shape Modeling" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">SAGNet: Structure-aware Generative Network for 3D-Shape Modeling</div>
+                    <div class="card-info">SIGGRAPH 2019</div>
+                    <div class="card-links">
+                        <a href="https://dilincv.github.io/papers/SAGNet_sig2019.pdf">Paper</a> <a href="https://github.com/zhijieW94/SAGNet">Code</a> <a href="https://vcc.tech/research/2019/SAGnet/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/PAGNet.webp">
+                    <img src="assets/img/PAGNet.jpg" alt="Learning Part Generation and Assembly for Structure-Aware Shape Synthesis" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Learning Part Generation and Assembly for Structure-Aware Shape Synthesis</div>
+                    <div class="card-info">AAAI 2020</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/1906.06693">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/3DGAN.webp">
+                    <img src="assets/img/3DGAN.jpg" alt="Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling</div>
+                    <div class="card-info">NeurIPS 2016</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/1610.07584.pdf">Paper</a> <a href="https://github.com/zck119/3dgan-release">Code</a> <a href="https://3dgan.csail.mit.edu/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GenerativeDiscriminativeVoxel.webp">
+                    <img src="assets/img/GenerativeDiscriminativeVoxel.jpg" alt="Generative and Discriminative Voxel Modeling with Convolutional Neural Networks" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Generative and Discriminative Voxel Modeling with Convolutional Neural Networks</div>
+                    <div class="card-info">arXiv 2016</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/1608.04236.pdf">Paper</a> <a href="https://github.com/ajbrock/Generative-and-Discriminative-Voxel-Modeling">Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Point Cloud Section -->
     <div id="point cloud" class="section">
         <h2 class="section-title">Point Cloud</h2>
@@ -2272,19 +2774,6 @@
                 </div>
             </div>
         
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GenerativeCellularAutomata.webp">
-                    <img src="assets/img/GenerativeCellularAutomata.jpg" alt="Learning to Generate 3D Shapes with Generative Cellular Automata" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Learning to Generate 3D Shapes with Generative Cellular Automata</div>
-                    <div class="card-info">ICLR 2021</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2103.04130">Paper</a>
-                    </div>
-                </div>
-            </div>
         
             <div class="card">
                 <picture>
@@ -2308,19 +2797,6 @@
         <h2 class="section-title">NeRF</h2>
         <div class="cards-container">
             
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/One-2-3-45++.webp">
-                    <img src="assets/img/One-2-3-45++.jpg" alt="One-2-3-45++: Fast Single Image to 3D Objects with Consistent Multi-View Generation and 3D Diffusion" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">One-2-3-45++: Fast Single Image to 3D Objects with Consistent Multi-View Generation and 3D Diffusion</div>
-                    <div class="card-info">CVPR 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2311.07885.pdf">Paper</a> <a href="https://sudo-ai-3d.github.io/One2345plus_page/">Project</a>
-                    </div>
-                </div>
-            </div>
         
             <div class="card">
                 <picture>
@@ -2336,19 +2812,6 @@
                 </div>
             </div>
         
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/One-2-3-45.webp">
-                    <img src="assets/img/One-2-3-45.jpg" alt="One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization</div>
-                    <div class="card-info">NeurIPS 2023</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2306.16928">Paper</a> <a href="https://github.com/One-2-3-45/One-2-3-45">Code</a> <a href="https://one-2-3-45.github.io/">Project</a>
-                    </div>
-                </div>
-            </div>
         
             <div class="card">
                 <picture>
@@ -3251,159 +3714,25 @@
         </div>
     </div>
     
-    <!-- Voxel Section -->
-    <div id="voxel" class="section">
-        <h2 class="section-title">Voxel</h2>
-        <div class="cards-container">
-            
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/VoxMol.webp">
-                    <img src="assets/img/VoxMol.jpg" alt="3D molecule generation by denoising voxel grids" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">3D molecule generation by denoising voxel grids</div>
-                    <div class="card-info">NeurIPS 2023</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2306.07473.pdf">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/AutoSDF.webp">
-                    <img src="assets/img/AutoSDF.jpg" alt="AutoSDF: Shape Priors for 3D Completion, Reconstruction and Generation" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">AutoSDF: Shape Priors for 3D Completion, Reconstruction and Generation</div>
-                    <div class="card-info">CVPR 2022</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2203.09516.pdf">Paper</a> <a href="https://github.com/yccyenchicheng/AutoSDF">Code</a> <a href="https://yccyenchicheng.github.io/AutoSDF/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/OctreeTransformer.webp">
-                    <img src="assets/img/OctreeTransformer.jpg" alt="Octree Transformer: Autoregressive 3D Shape Generation on Hierarchically Structured Sequences" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Octree Transformer: Autoregressive 3D Shape Generation on Hierarchically Structured Sequences</div>
-                    <div class="card-info">arXiv 2021</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2111.12480.pdf">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GenerativeVoxelNet.webp">
-                    <img src="assets/img/GenerativeVoxelNet.jpg" alt="Generative VoxelNet: Learning Energy-Based Models for 3D Shape Synthesis and Analysis" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Generative VoxelNet: Learning Energy-Based Models for 3D Shape Synthesis and Analysis</div>
-                    <div class="card-info">TPAMI 2020</div>
-                    <div class="card-links">
-                        <a href="http://www.stat.ucla.edu/~jxie/3DDescriptorNet/3DDescriptorNet_file/doc/3DDescriptorNet.pdf">Paper</a> <a href="https://github.com/jianwen-xie/3DDescriptorNet">Code</a> <a href="http://www.stat.ucla.edu/~jxie/3DDescriptorNet/3DDescriptorNet.html">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/PartAssembly.webp">
-                    <img src="assets/img/PartAssembly.jpg" alt="Learning Part Generation and Assembly for Structure-Aware Shape Synthesis" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Learning Part Generation and Assembly for Structure-Aware Shape Synthesis</div>
-                    <div class="card-info">AAAI 2020</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/1906.06693.pdf">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/PQNET.webp">
-                    <img src="assets/img/PQNET.jpg" alt="PQ-NET: A Generative Part Seq2Seq Network for 3D Shapes" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">PQ-NET: A Generative Part Seq2Seq Network for 3D Shapes</div>
-                    <div class="card-info">CVPR 2020</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/1911.10949.pdf">Paper</a> <a href="https://github.com/ChrisWu1997/PQ-NET">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GeneralizedAutoencoder.webp">
-                    <img src="assets/img/GeneralizedAutoencoder.jpg" alt="Generalized Autoencoder for Volumetric Shape Generation" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Generalized Autoencoder for Volumetric Shape Generation</div>
-                    <div class="card-info">CVPRW 2020</div>
-                    <div class="card-links">
-                        <a href="https://openaccess.thecvf.com/content_CVPRW_2020/papers/w17/Guan_Generalized_Autoencoder_for_Volumetric_Shape_Generation_CVPRW_2020_paper.pdf">Paper</a> <a href="https://github.com/IsaacGuan/3D-GAE">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/SAGNet.webp">
-                    <img src="assets/img/SAGNet.jpg" alt="SAGNet: Structure-aware Generative Network for 3D-Shape Modeling" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">SAGNet: Structure-aware Generative Network for 3D-Shape Modeling</div>
-                    <div class="card-info">SIGGRAPH 2019</div>
-                    <div class="card-links">
-                        <a href="https://dilincv.github.io/papers/SAGNet_sig2019.pdf">Paper</a> <a href="https://github.com/zhijieW94/SAGNet">Code</a> <a href="https://vcc.tech/research/2019/SAGnet/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GenerativeDiscriminativeVoxel.webp">
-                    <img src="assets/img/GenerativeDiscriminativeVoxel.jpg" alt="Generative and Discriminative Voxel Modeling with Convolutional Neural Networks" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Generative and Discriminative Voxel Modeling with Convolutional Neural Networks</div>
-                    <div class="card-info">arXiv 2016</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/1608.04236.pdf">Paper</a> <a href="https://github.com/ajbrock/Generative-and-Discriminative-Voxel-Modeling">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/3DGAN.webp">
-                    <img src="assets/img/3DGAN.jpg" alt="Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling</div>
-                    <div class="card-info">NeurIPS 2016</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/1610.07584.pdf">Paper</a> <a href="https://github.com/zck119/3dgan-release">Code</a> <a href="http://3dgan.csail.mit.edu/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-        </div>
-    </div>
-    
     <!-- Part-based 3D Section -->
     <div id="part-based 3d" class="section">
         <h2 class="section-title">Part-based 3D</h2>
         <div class="cards-container">
             
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AssetFormer.webp">
+                    <img src="assets/img/AssetFormer.jpg" alt="AssetFormer: Modular 3D Assets Generation with Autoregressive Transformer" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">AssetFormer: Modular 3D Assets Generation with Autoregressive Transformer</div>
+                    <div class="card-info">ICLR 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2602.12100">Paper</a> <a href="https://github.com/Advocate99/AssetFormer">Code</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/PartNeXt.webp">
@@ -3442,6 +3771,20 @@
                     <div class="card-info">arXiv 2025</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2509.21965">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshCoder.webp">
+                    <img src="assets/img/MeshCoder.jpg" alt="MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds</div>
+                    <div class="card-info">NeurIPS 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2508.14879">Paper</a> <a href="https://daibingquan.github.io/MeshCoder/">Project</a> <a href="https://github.com/InternRobotics/MeshCoder">Code</a>
                     </div>
                 </div>
             </div>
@@ -4366,19 +4709,6 @@
                 </div>
             </div>
         
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/NeuralMarchingCubes.webp">
-                    <img src="assets/img/NeuralMarchingCubes.jpg" alt="Neural Marching Cubes" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Neural Marching Cubes</div>
-                    <div class="card-info">SIGGRAPH Asia 2021</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2106.11272">Paper</a> <a href="https://github.com/czq142857/NMC">Code</a>
-                    </div>
-                </div>
-            </div>
         
             <div class="card">
                 <picture>
@@ -4394,19 +4724,6 @@
                 </div>
             </div>
         
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GET3D.webp">
-                    <img src="assets/img/GET3D.jpg" alt="GET3D: A Generative Model of High Quality 3D Textured Shapes Learned from Images" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">GET3D: A Generative Model of High Quality 3D Textured Shapes Learned from Images</div>
-                    <div class="card-info">NeurIPS 2022</div>
-                    <div class="card-links">
-                        <a href="https://research.nvidia.com/labs/toronto-ai/GET3D/">Paper</a> <a href="https://github.com/nv-tlabs/GET3D">Code</a>
-                    </div>
-                </div>
-            </div>
         
             <div class="card">
                 <picture>
@@ -4576,12 +4893,13 @@
 
             function layoutPreviews() {
                 const columns = Number(getComputedStyle(groups[0].grid).getPropertyValue('--columns'));
-                if (previewSize === columns * 2) {
+                const nextPreviewSize = columns * 3;
+                if (previewSize === nextPreviewSize) {
                     updateMobileTitles();
                     updateActiveNav();
                     return;
                 }
-                previewSize = columns * 2;
+                previewSize = nextPreviewSize;
                 groups.forEach(group => {
                     const { grid, cards, extraGrid } = group;
                     const size = grid.childElementCount;
