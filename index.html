@@ -532,11 +532,12 @@
             <summary><i class="fas fa-list-ul" aria-hidden="true"></i>Browse topics</summary>
             <ul class="nav-menu">
                 <li><a href="#industry technical reports" class="nav-link">Industry Technical Reports</a></li>
+                <li><a href="#world-models" class="nav-link">World Models</a></li>
                 <li><a href="#articulated 3d" class="nav-link">Articulated 3D</a></li>
                 <li><a href="#native-meshes" class="nav-link">Native Meshes</a></li>
                 <li><a href="#implicit-fields" class="nav-link">Implicit Fields</a></li>
                 <li><a href="#voxel-representations" class="nav-link">Voxel Representations</a></li>
-                <li><a href="#point cloud" class="nav-link">Point Cloud</a></li>
+                <li><a href="#point-based-geometry" class="nav-link">Point-Based Geometry</a></li>
                 <li><a href="#nerf" class="nav-link">NeRF</a></li>
                 <li><a href="#3d gaussian splatting" class="nav-link">3D Gaussian Splatting</a></li>
                 <li><a href="#cad" class="nav-link">CAD</a></li>
@@ -583,6 +584,34 @@
 
             <div class="card">
                 <picture>
+                    <source type="image/webp" srcset="assets/img/WorldLabsAtlas.webp">
+                    <img class="full-figure" src="assets/img/WorldLabsAtlas.jpg" alt="Atlas reconstructs an indoor scene from multiple views and generates a garden from a single image" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[World Labs] Atlas: Autoregressive View Synthesis from Reconstruction to Generation</div>
+                    <div class="card-info">2026-12</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.12474">Paper</a> <a href="https://worldlabs.ai/blog/atlas-paper">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MatrixGame4.webp">
+                    <img src="assets/img/MatrixGame4.jpg" alt="A real-time game scene outside a stone castle" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Skywork AI] Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds</div>
+                    <div class="card-info">2026-10</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2610.27999">Paper</a> <a href="https://matrix-game-v4-0.github.io/page/">Project</a> <a href="https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
                     <source type="image/webp" srcset="assets/img/Twinkle3D.webp">
                     <img src="assets/img/Twinkle3D.jpg" alt="Detailed reliefs and sculpted meshes of a dragon, a bust and other figures" loading="eager" decoding="async">
                 </picture>
@@ -612,7 +641,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/WorldClaw.webp">
-                    <img src="assets/img/WorldClaw.jpg" alt="A world map with four regions and ground-level views of each region" loading="eager" decoding="async">
+                    <img src="assets/img/WorldClaw.jpg" alt="A world map with four regions and ground-level views of each region" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">[Tencent] WorldClaw: Agentic 3D Open-World Generation at Scale</div>
@@ -626,7 +655,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/Hunyuan3DBuffalo.webp">
-                    <img src="assets/img/Hunyuan3DBuffalo.jpg" alt="An armored cat before and after an edit that replaces its head with a horse head" loading="eager" decoding="async">
+                    <img src="assets/img/Hunyuan3DBuffalo.jpg" alt="An armored cat before and after an edit that replaces its head with a horse head" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">[Tencent] Hunyuan3D-Buffalo 1.0: A Unified Multimodal Model for Scalable 3D Generation, Understanding, and Editing</div>
@@ -717,6 +746,20 @@
                     <div class="card-info">2025-12</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2512.14692">Paper</a> <a href="https://microsoft.github.io/TRELLIS.2/">Project</a> <a href="https://github.com/microsoft/TRELLIS.2">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MetaWorldGen.webp">
+                    <img src="assets/img/MetaWorldGen.jpg" alt="A generated village of mushroom houses under a cloudy sky" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">[Meta] WorldGen: From Text to Traversable and Interactive 3D Worlds</div>
+                    <div class="card-info">2025-11</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2511.16825">Paper</a> <a href="https://www.meta.com/blog/worldgen-3d-world-generation-reality-labs-generative-ai-research/">Blog</a>
                     </div>
                 </div>
             </div>
@@ -983,6 +1026,306 @@
                     <div class="card-info">2024-03</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2403.02151">Paper</a> <a href="https://github.com/VAST-AI-Research/TripoSR">Code</a> <a href="https://huggingface.co/stabilityai/TripoSR">Model</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- World Models Section -->
+    <div id="world-models" class="section">
+        <h2 class="section-title">World Models</h2>
+        <div class="cards-container">
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/VoxWM.webp">
+                    <img class="full-figure" src="assets/img/VoxWM.jpg" alt="Two views of an evolving voxel landscape with water and lava" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">VoxWM: A Self-Evolving Voxel World Model</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.37697">Paper</a> <a href="https://mengmaor.github.io/VoxWM/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Martel.webp">
+                    <img src="assets/img/Martel.jpg" alt="A snowy town seen from above and from the street in the generated 3D world" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Martel: A Persistent 3D World Generator</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.35454">Paper</a> <a href="https://www.worldlabs.ai/blog/martel">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HyWorld3.webp">
+                    <img src="assets/img/HyWorld3.jpg" alt="Hy World 3 panorama with a cathedral and surrounding generated scenes" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.34622">Paper</a> <a href="https://3d-models.hunyuan.tencent.com/world/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldLabsAtlas.webp">
+                    <img class="full-figure" src="assets/img/WorldLabsAtlas.jpg" alt="Atlas reconstructs an indoor scene from multiple views and generates a garden from a single image" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Atlas: Autoregressive View Synthesis from Reconstruction to Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.12474">Paper</a> <a href="https://worldlabs.ai/blog/atlas-paper">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Nostos.webp">
+                    <img src="assets/img/Nostos.jpg" alt="A green car revisiting a mountain road in a generated world" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Nostos: Towards Place Permanence in Interactive World Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2612.04759">Paper</a> <a href="https://bincver.github.io/nostos">Project</a> <a href="https://huggingface.co/laputazz/nostos">Model</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/L3GWorld.webp">
+                    <img class="full-figure" src="assets/img/L3GWorld.jpg" alt="A vaulted hall and a garden bridge with their 3D Gaussian memories and generated views" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">L3G-World: Real-Time Infinite World Generation with Latent 3D Gaussian Memory</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2610.40614">Paper</a> <a href="https://cvlab-kaist.github.io/L3G-World/">Project</a> <a href="https://github.com/cvlab-kaist/L3G-World">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AEON.webp">
+                    <img class="full-figure" src="assets/img/AEON.jpg" alt="A 4D Gaussian scene and a rendered view of a snow-covered mountain temple" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">AEON: Unifying Video and 3D World Models</div>
+                    <div class="card-info">NeurIPS 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2610.28631">Paper</a> <a href="https://weiqi-zhang.github.io/AEON">Project</a> <a href="https://github.com/weiqi-zhang/AEON">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MatrixGame4.webp">
+                    <img src="assets/img/MatrixGame4.jpg" alt="A real-time game scene outside a stone castle" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2610.27999">Paper</a> <a href="https://matrix-game-v4-0.github.io/page/">Project</a> <a href="https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldPlay2.webp">
+                    <img class="full-figure" src="assets/img/WorldPlay2.jpg" alt="Four moments from a colorful running game with keyboard controls" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WorldPlay2: Extending Real-Time Interactive World Models in Control and Horizon</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2609.35560">Paper</a> <a href="https://worldplay2.github.io/">Project</a> <a href="https://github.com/WorldPlay2/WorldPlay2">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldClaw.webp">
+                    <img src="assets/img/WorldClaw.jpg" alt="A world map with four regions and ground-level views of each region" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WorldClaw: Agentic 3D Open-World Generation at Scale</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2608.05248">Paper</a> <a href="https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HYWorld2.webp">
+                    <img src="assets/img/HYWorld2.jpg" alt="A collection of generated worlds, each shown inside a sphere" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2604.14268">Paper</a> <a href="https://github.com/Tencent-Hunyuan/HY-World-2.0">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldCam.webp">
+                    <img class="full-figure" src="assets/img/WorldCam.jpg" alt="First-person views of a snowy industrial environment under camera control" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying Geometric Representation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2603.16871">Paper</a> <a href="https://cvlab-kaist.github.io/WorldCam/">Project</a> <a href="https://github.com/cvlab-kaist/WorldCam">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/LiveWorld.webp">
+                    <img class="full-figure" src="assets/img/LiveWorld.jpg" alt="An apartment scene with two viewpoints tracking changes outside the camera view" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">LiveWorld: Simulating Out-of-Sight Dynamics in Generative Video World Models</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2603.07145">Paper</a> <a href="https://zichengduan.github.io/pages/LiveWorld/index.html">Project</a> <a href="https://github.com/ZichengDuan/LiveWorld">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/PERSIST.webp">
+                    <img class="full-figure" src="assets/img/PERSIST.jpg" alt="Two time steps of the same 3D world state and corresponding first-person views" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Beyond Pixel Histories: World Models with Persistent 3D State</div>
+                    <div class="card-info">ICML 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2603.03482">Paper</a> <a href="https://francelico.github.io/persist.github.io">Project</a> <a href="https://github.com/francelico/PERSIST">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MetaWorldGen.webp">
+                    <img src="assets/img/MetaWorldGen.jpg" alt="A generated village of mushroom houses under a cloudy sky" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WorldGen: From Text to Traversable and Interactive 3D Worlds</div>
+                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2511.16825">Paper</a> <a href="https://www.meta.com/blog/worldgen-3d-world-generation-reality-labs-generative-ai-research/">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldGrow.webp">
+                    <img src="assets/img/WorldGrow.png" alt="WorldGrow: Generating Infinite 3D World" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WorldGrow: Generating Infinite 3D World</div>
+                    <div class="card-info">AAAI 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2510.21682">Paper</a> <a href="https://world-grow.github.io/">Project</a> <a href="https://github.com/world-grow/WorldGrow">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Matrix3D.webp">
+                    <img src="assets/img/Matrix3D.jpg" alt="A generated village with paths and markers for camera positions" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Matrix-3D: Omnidirectional Explorable 3D World Generation</div>
+                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2508.08086">Paper</a> <a href="https://matrix-3d.github.io/">Project</a> <a href="https://github.com/SkyworkAI/Matrix-3D">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/HunyuanWorld1.webp">
+                    <img src="assets/img/HunyuanWorld1.jpg" alt="Generated environments including a coastal town, a forest and a snowy mountain" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">HunyuanWorld 1.0: Generating Immersive, Explorable, and Interactive 3D Worlds from Words or Pixels</div>
+                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2507.21809">Paper</a> <a href="https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SpatialMemory.webp">
+                    <img src="assets/img/SpatialMemory.jpg" alt="A rider traveling down a sunny city street in a generated environment" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Video World Models with Long-term Spatial Memory</div>
+                    <div class="card-info">NeurIPS 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2506.05284">Paper</a> <a href="https://spmem.github.io/">Project</a> <a href="https://github.com/spmem/spmem">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorldMem.webp">
+                    <img class="full-figure" src="assets/img/WorldMem.jpg" alt="Revisiting a placed object after turning away in a simulated world" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WorldMem: Long-term Consistent World Simulation with Memory</div>
+                    <div class="card-info">NeurIPS 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2504.12369">Paper</a> <a href="https://xizaoqu.github.io/worldmem/">Project</a> <a href="https://github.com/xizaoqu/WorldMem">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WonderWorld.webp">
+                    <img class="full-figure" src="assets/img/WonderWorld.jpg" alt="A generated canal, harbor and waterfront buildings viewed from several angles" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">WonderWorld: Interactive 3D Scene Generation from a Single Image</div>
+                    <div class="card-info">CVPR 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2406.09394">Paper</a> <a href="https://kovenyu.com/WonderWorld/">Project</a> <a href="https://github.com/KovenYu/WonderWorld">Code</a>
                     </div>
                 </div>
             </div>
@@ -1659,6 +2002,19 @@
                     </div>
                 </div>
             </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MeshCNN.webp">
+                    <img src="assets/img/MeshCNN.jpg" alt="MeshCNN: A Network with an Edge" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MeshCNN: A Network with an Edge</div>
+                    <div class="card-info">SIGGRAPH 2019</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/1809.05910">Paper</a> <a href="https://ranahanocka.github.io/MeshCNN/">Project</a> <a href="https://github.com/ranahanocka/MeshCNN">Code</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1877,6 +2233,19 @@
                     </div>
                 </div>
             </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/3DTopiaXL.webp">
+                    <img src="assets/img/3DTopiaXL.jpg" alt="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion</div>
+                    <div class="card-info">CVPR 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2409.12957">Paper</a> <a href="https://3dtopia.github.io/3DTopia-XL/">Project</a> <a href="https://github.com/3DTopia/3DTopia-XL">Code</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <picture>
@@ -2014,6 +2383,19 @@
                     <div class="card-info">ACM SIGGRAPH Asia 2023</div>
                     <div class="card-links">
                         <a href="https://zoemarschner.com/papers/csg_on_neural_sdfs.pdf">Paper</a> <a href="https://zoemarschner.com/research/csg_on_neural_sdfs.html">Project</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/functional_diffusion.webp">
+                    <img src="assets/img/functional_diffusion.jpg" alt="Functional Diffusion" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Functional Diffusion</div>
+                    <div class="card-info">CVPR 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2311.15435">Paper</a> <a href="https://1zb.github.io/functional-diffusion/">Project</a> <a href="https://github.com/1zb/functional-diffusion">Code</a>
                     </div>
                 </div>
             </div>
@@ -2671,9 +3053,11 @@
         </div>
     </div>
 
-    <!-- Point Cloud Section -->
-    <div id="point cloud" class="section">
-        <h2 class="section-title">Point Cloud</h2>
+    <!-- Point-Based Geometry Section -->
+    <div id="point-based-geometry" class="section">
+        <span id="point cloud"></span>
+        <span id="point-cloud"></span>
+        <h2 class="section-title">Point-Based Geometry</h2>
         <div class="cards-container">
             
             <div class="card">
@@ -2717,6 +3101,19 @@
                     </div>
                 </div>
             </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GenerativeHumanGeometryDistribution.webp">
+                    <img src="assets/img/GenerativeHumanGeometryDistribution.jpg" alt="Generative Human Geometry Distribution" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Generative Human Geometry Distribution</div>
+                    <div class="card-info">ICLR 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2503.01448">Paper</a>
+                    </div>
+                </div>
+            </div>
         
             <div class="card">
                 <picture>
@@ -2728,6 +3125,19 @@
                     <div class="card-info">arXiv 2025</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2502.12456.pdf">Paper</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/GeometryDistributions.webp">
+                    <img src="assets/img/GeometryDistributions.jpg" alt="Geometry Distributions" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Geometry Distributions</div>
+                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2411.16076">Paper</a> <a href="https://1zb.github.io/GeomDist/">Project</a> <a href="https://github.com/1zb/GeomDist">Code</a>
                     </div>
                 </div>
             </div>
@@ -4384,6 +4794,19 @@
                     </div>
                 </div>
             </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/SingleMeshDiffusion.webp">
+                    <img src="assets/img/SingleMeshDiffusion.jpg" alt="Single Mesh Diffusion Models with Field Latents for Texture Generation" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Single Mesh Diffusion Models with Field Latents for Texture Generation</div>
+                    <div class="card-info">CVPR 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2312.09250">Paper</a> <a href="https://single-mesh-diffusion.github.io/">Project</a> <a href="https://github.com/google-research/google-research/tree/master/mesh_diffusion">Code</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <picture>
@@ -4395,6 +4818,19 @@
                     <div class="card-info">ECCV 2024</div>
                     <div class="card-links">
                         <a href="https://arxiv.org/pdf/2312.00732">Paper</a> <a href="https://github.com/lkeab/gaussian-grouping">Code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/APAP.webp">
+                    <img src="assets/img/APAP.jpg" alt="As-Plausible-As-Possible: Plausibility-Aware Mesh Deformation Using 2D Diffusion Priors" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">As-Plausible-As-Possible: Plausibility-Aware Mesh Deformation Using 2D Diffusion Priors</div>
+                    <div class="card-info">CVPR 2024</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/pdf/2311.16739">Paper</a> <a href="https://as-plausible-as-possible.github.io/">Project</a> <a href="https://github.com/KAIST-Visual-AI-Group/APAP">Code</a>
                     </div>
                 </div>
             </div>
@@ -4582,77 +5018,6 @@
     <div id="others (not yet classified)" class="section">
         <h2 class="section-title">Others (Not yet classified)</h2>
         <div class="cards-container">
-            
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/WorldGrow.webp">
-                    <img src="assets/img/WorldGrow.png" alt="WorldGrow: Generating Infinite 3D World" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">WorldGrow: Generating Infinite 3D World</div>
-                    <div class="card-info">arXiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2510.21682">Paper</a> <a href="https://world-grow.github.io/">Project</a> <a href="https://github.com/world-grow/WorldGrow">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GenerativeHumanGeometryDistribution.webp">
-                    <img src="assets/img/GenerativeHumanGeometryDistribution.jpg" alt="Generative Human Geometry Distribution" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Generative Human Geometry Distribution</div>
-                    <div class="card-info">Arxiv 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2503.01448">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/GeometryDistributions.webp">
-                    <img src="assets/img/GeometryDistributions.jpg" alt="Geometry Distributions" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Geometry Distributions</div>
-                    <div class="card-info">ICCV 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2411.16076">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/functional_diffusion.webp">
-                    <img src="assets/img/functional_diffusion.jpg" alt="Functional Diffusion" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Functional Diffusion</div>
-                    <div class="card-info">CVPR 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/abs/2311.15435">Paper</a> <a href="https://github.com/1zb/functional-diffusion">Code</a> <a href="https://1zb.github.io/functional-diffusion/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/3DTopiaXL.webp">
-                    <img src="assets/img/3DTopiaXL.jpg" alt="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion</div>
-                    <div class="card-info">Arxiv 2024</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2409.12957">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/GeometryImageDiffusion.webp">
@@ -4660,13 +5025,12 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Geometry Image Diffusion: Fast and Data-Efficient Text-to-3D with Image-Based Surface Representation</div>
-                    <div class="card-info">Arxiv 2024</div>
+                    <div class="card-info">arXiv 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2409.03718">Paper</a>
+                        <a href="https://arxiv.org/pdf/2409.03718">Paper</a> <a href="https://unity-research.github.io/Geometry-Image-Diffusion.github.io/">Project</a>
                     </div>
                 </div>
             </div>
-        
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/AnObjectIsWorth64x64Pixels.webp">
@@ -4674,13 +5038,12 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">An Object is Worth 64×64 Pixels: Generating 3D Object via Image Diffusion</div>
-                    <div class="card-info">Arxiv 2024</div>
+                    <div class="card-info">3DV 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2408.03178">Paper</a>
+                        <a href="https://arxiv.org/pdf/2408.03178">Paper</a> <a href="https://omages.github.io/">Project</a> <a href="https://github.com/3dlg-hcvc/omages">Code</a>
                     </div>
                 </div>
             </div>
-        
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/XRay.webp">
@@ -4688,57 +5051,12 @@
                 </picture>
                 <div class="card-content">
                     <div class="card-title">X-Ray: A Sequential 3D Representation for Generation</div>
-                    <div class="card-info">Arxiv 2024</div>
+                    <div class="card-info">NeurIPS 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2404.14329">Paper</a>
+                        <a href="https://arxiv.org/pdf/2404.14329">Paper</a> <a href="https://tau-yihouxiang.github.io/projects/X-Ray/X-Ray.html">Project</a> <a href="https://github.com/tau-yihouxiang/X-Ray">Code</a>
                     </div>
                 </div>
             </div>
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/MeshCNN.webp">
-                    <img src="assets/img/MeshCNN.jpg" alt="MeshCNN: A Network with an Edge" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">MeshCNN: A Network with an Edge</div>
-                    <div class="card-info">SIGGRAPH 2019</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/1809.05910">Paper</a> <a href="https://github.com/ranahanocka/MeshCNN">Code</a>
-                    </div>
-                </div>
-            </div>
-        
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/APAP.webp">
-                    <img src="assets/img/APAP.jpg" alt="As-Plausible-As-Possible: Plausibility-Aware Mesh Deformation Using 2D Diffusion Priors" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">As-Plausible-As-Possible: Plausibility-Aware Mesh Deformation Using 2D Diffusion Priors</div>
-                    <div class="card-info">CVPR 2024</div>
-                    <div class="card-links">
-                        <a href="https://visualai.kaist.ac.kr/">Project</a>
-                    </div>
-                </div>
-            </div>
-        
-        
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/SingleMeshDiffusion.webp">
-                    <img src="assets/img/SingleMeshDiffusion.jpg" alt="Single Mesh Diffusion Models with Field Latents for Texture Generation" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Single Mesh Diffusion Models with Field Latents for Texture Generation</div>
-                    <div class="card-info">arXiv 2023</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/pdf/2312.09250">Paper</a>
-                    </div>
-                </div>
-            </div>
-        
         </div>
     </div>
     </div>
